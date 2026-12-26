@@ -1,0 +1,6 @@
+# Personal data never goes into this repo.
+data/
+raw/
+out/
+*.private.*
+__pycache__/

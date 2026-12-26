@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Orbit map</title>
+<meta name="claude:search" content="A private map of one person's relationships, drawn as orbits around them, with lists of introductions to make, opportunities, favours owed and life insights. Click a dot for the history, copy a draft, tick things off. Also: personal CRM, social graph, luck surface area.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faf6ef;--ink:#2b2622;--soft:#766d63;--line:#e4dacb;--rust:#bd4f2b;--card:#fffdf9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip}
+main{max-width:1280px;margin:auto;padding:28px max(20px,3vw) 80px}
+h1,h2,h3,p{margin:0;font-weight:400}
+.cap{font-size:13px;letter-spacing:.17em;text-transform:uppercase;color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(230px,290px) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.left{display:grid;gap:26px}
+.srcs{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:17px}
+.srcs small{color:var(--soft);font-size:14px}
+.srcs .off{color:var(--soft);font-style:italic}
+.big{display:block;font-size:46px;line-height:1.05;font-variant-numeric:lining-nums}
+.stat{margin-top:10px;display:block;color:inherit;text-decoration:none}
+.stat span:last-child{color:var(--soft)}
+.hot{margin-top:26px}.hot .big{color:var(--rust)}
+a.stat:hover span:last-child{color:var(--rust);text-decoration:underline}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+.map{position:relative}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit;fill:var(--ink);pointer-events:none}
+.dot{cursor:pointer}.dot:focus{outline:none}.dot:focus-visible circle.v{stroke:var(--rust);stroke-width:3}
+.fade .dot:not(.on){opacity:.16}.fade .lab:not(.on){opacity:.12}.fade .arc:not(.on){opacity:.08}
+.arc{fill:none;stroke:var(--rust);stroke-width:1.1;opacity:.38;transition:opacity .15s}
+.arc.on{opacity:1;stroke-width:2.6}
+#who{position:fixed;right:0;top:0;bottom:0;width:min(400px,100vw);background:var(--card);border-left:1px solid var(--line);padding:26px 24px;overflow:auto;box-shadow:-12px 0 40px #2b262218;z-index:5}
+#who[hidden]{display:none}
+#who h2{font-size:31px;line-height:1.1;padding-right:44px}
+#who dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:16px 0}#who dt{color:var(--soft)}#who dd{margin:0}
+#who ul{padding:0;margin:6px 0 18px;list-style:none}#who li{padding:6px 0;border-top:1px solid var(--line);line-height:1.35}
+#who li small{color:var(--soft);display:block}
+.x{position:absolute;right:12px;top:12px}
+.bars{display:flex;align-items:end;gap:4px;height:54px;margin:6px 0 2px}
+.bars i{flex:1;background:var(--rust);min-height:1px;opacity:.8}
+section{margin-top:64px}
+section>h2{font-size:36px;line-height:1.1}
+section>p{color:var(--soft);max-width:66ch;margin:6px 0 20px}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--line);border-radius:99px;padding:7px 16px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--rust);color:var(--rust)}
+:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+details.it{border-top:1px solid var(--line)}
+details.it:last-of-type{border-bottom:1px solid var(--line)}
+details.it>summary{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:15px 0;cursor:pointer;list-style:none;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+.n{font-size:29px;line-height:1;color:var(--rust);font-variant-numeric:lining-nums tabular-nums}
+.h{font-size:22px;line-height:1.25}.h small{display:block;font-size:17px;color:var(--soft);line-height:1.4}
+summary:hover .h{color:var(--rust)}
+.in{padding:0 0 22px 66px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px 36px}
+.in p+p{margin-top:8px}
+.in h3{font-size:16px;color:var(--soft);margin-bottom:3px}
+.in ul{margin:0;padding:0;list-style:none}.in li{padding:4px 0}.in li small{color:var(--soft)}
+.warn{border-left:2px solid var(--rust);padding-left:12px;margin-top:12px}
+.draft{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin-bottom:12px}
+.draft pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0 12px}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.done>summary .h{text-decoration:line-through;color:var(--soft)}.done>summary .n{opacity:.4}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:30px 44px}
+.ins .big{color:var(--rust);font-size:40px}.ins h3{font-size:22px;line-height:1.25;margin:2px 0 6px}
+.ins p{color:var(--soft)}.ins p+p{color:var(--ink);margin-top:6px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.tools input,.tools select{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 12px;min-height:44px;font-size:17px}
+.tools input{flex:1 1 220px}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 110px 130px;gap:14px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 0}
+.row span:not(:first-child){color:var(--soft)}
+footer{margin-top:64px;color:var(--soft);font-size:16px;max-width:75ch}
+@media(max-width:900px){.top{grid-template-columns:1fr}.left{order:2}.nums{display:grid;grid-template-columns:1fr 1fr;gap:20px}.hot{margin-top:0}.in{grid-template-columns:1fr;padding-left:0}
+.row{grid-template-columns:1fr auto}.row span:nth-child(2),.row span:nth-child(3){display:none}}
+@media(max-width:560px){body{font-size:17px}main{padding-inline:16px}section>h2{font-size:30px}details.it>summary{grid-template-columns:40px minmax(0,1fr);gap:10px}.big{font-size:38px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.arc{transition:none}}
+</style></head><body>
+<main>
+<h1 class="cap" id="ttl" style="margin-bottom:18px">Orbit map</h1>
+<div class="top">
+ <div class="left">
+  <div><h2 class="cap">Input sources</h2><div class="srcs" id="srcs"></div></div><hr>
+  <div class="nums">
+   <div><h2 class="cap">Analysed</h2><div id="an"></div></div>
+   <div class="hot"><h2 class="cap">Surfaced</h2><div id="su"></div></div>
+  </div>
+ </div>
+ <div class="map"><svg id="map" viewBox="-560 -545 1120 1090" role="group" aria-label="Relationship map. Closer to the centre means a stronger, more recent relationship."></svg></div>
+</div>
+<section id="introductions"><h2>Introductions to make</h2><p>Someone on one side stated a need, someone on the other can meet it. The number is the match score, out of 100. Nothing has been sent: ask each side before you connect them.</p><div></div></section>
+<section id="opportunities"><h2>Opportunities to act on</h2><p>Things people offered, asked or started that never got a next step, in the order I would do them.</p><div></div></section>
+<section id="favours"><h2>Favours to repay</h2><p>They helped and I found no sign that you closed the loop. If you did it on WhatsApp or in person, tick it off.</p><div></div></section>
+<section id="cold"><h2>Going quiet</h2><p>People who matter, with nothing in the last 75 days and nothing booked. The number is days since the last contact.</p><div></div></section>
+<section id="insights"><h2>Life insights</h2><p>Counted from your calendar and calls.</p><div class="ins"></div></section>
+<section id="people"><h2>Everyone</h2><p>Sorted by strength. Click a name for the history.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search a name, company or role" aria-label="Search people"><select id="sec" aria-label="Group"></select></div><div id="rows"></div><button id="more">Show all</button></section>
+<footer id="foot"></footer>
+</main>
+<aside id="who" hidden aria-live="polite"></aside>
+<script>
+{
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const P=Object.fromEntries(D.nodes.map(n=>[n.id,n])),nm=i=>P[i]?P[i].name:i;
+const num=n=>Number(n).toLocaleString('en-US');
+const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const dt=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d?`${+d} ${MON[m-1]} ${y}`:`${MON[m-1]} ${y}`};
+const ago=d=>d==null?'no contact yet':d<1?'today':d<60?d+' days':d<730?Math.round(d/30.4)+' months':Math.round(d/365)+' years';
+let marks={};try{marks=JSON.parse(localStorage.getItem('orbit-marks')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('orbit-marks',JSON.stringify(marks))}catch(e){}};
+$('#ttl').textContent=(D.demo?'Sample data, invented people. ':'')+`${D.me}’s orbit, ${dt(D.as_of)}`;
+$('#srcs').innerHTML=D.sources.map(s=>`<span>${E(s.name)} <small>${s.n!=null?num(s.n):E(s.note||'')}</small></span>`).join('')+D.missing.map(s=>`<span class="off">${E(s)}, not connected</span>`).join('');
+const st=(n,t,h)=>h?`<a class="stat" href="#${h}"><span class="big">${num(n)}</span><span>${t}</span></a>`:`<div class="stat"><span class="big">${num(n)}</span><span>${t}</span></div>`;
+$('#an').innerHTML=st(D.totals.conversations,'conversations')+st(D.totals.relationships,'relationships');
+$('#su').innerHTML=st(D.intros.length,'introductions to make','introductions')+st(D.opportunities.length,'opportunities to act on','opportunities')+st(D.favours.length,'favours to repay','favours')+st(D.insights.length,'life insights to consider','insights');
+
+// map
+const R=440,pt=n=>[Math.cos(n.a)*n.r*R,Math.sin(n.a)*n.r*R],f=x=>x.toFixed(1);
+const hue=n=>({inner:'#2b2622',working:'#544a41',outer:'#978b7d',deep:'#c4b8a8'})[n.ring];
+const size=n=>({inner:6.5,working:5,outer:3.7,deep:2.6})[n.ring]+(n.value>=3?.9:0);
+let s='';
+for(const r of[.34,.56,.78,.985])s+=`<circle r="${r*R}" fill="none" stroke="#e2d6c5"/>`;
+D.sectors.forEach(([k,label,a,b],i)=>{
+ s+=`<line x1="${f(Math.cos(a)*62)}" y1="${f(Math.sin(a)*62)}" x2="${f(Math.cos(a)*R*.985)}" y2="${f(Math.sin(a)*R*.985)}" stroke="#eee4d6"/>`;
+ const m=(a+b)/2,low=Math.sin(m)>0,q=R+(low?46:30),A=low?b:a,B=low?a:b,ex=.35;
+ const A2=low?A+ex:A-ex,B2=low?B-ex:B+ex;
+ s+=`<path id="s${i}" fill="none" d="M${f(Math.cos(A2)*q)} ${f(Math.sin(A2)*q)}A${q} ${q} 0 ${Math.abs(B2-A2)>Math.PI?1:0} ${low?0:1} ${f(Math.cos(B2)*q)} ${f(Math.sin(B2)*q)}"/><text font-size="17" style="fill:#766d63;letter-spacing:.06em"><textPath href="#s${i}" startOffset="50%" text-anchor="middle">${E(label)}</textPath></text>`});
+D.intros.forEach((m,i)=>{const[x,y]=pt(P[m.a]),[u,v]=pt(P[m.b]);
+ const cx=(x+u)/2,cy=(y+v)/2,d=Math.hypot(u-x,v-y),h=Math.hypot(cx,cy)||1,k=d*.22;
+ s+=`<path class="arc" data-i="${i}" d="M${f(x)} ${f(y)}Q${f(cx+cx/h*k)} ${f(cy+cy/h*k)} ${f(u)} ${f(v)}"/>`});
+const order=[...D.nodes].sort((a,b)=>a.strength-b.strength);
+for(const n of order){const[x,y]=pt(n);s+=`<g class="dot" data-id="${E(n.id)}" tabindex="${n.ring==='deep'?-1:0}" role="button" aria-label="${E(n.name)}"><title>${E(n.name)}${n.role?', '+E(n.role):''}</title><circle cx="${f(x)}" cy="${f(y)}" r="13" fill="transparent"/><circle class="v" cx="${f(x)}" cy="${f(y)}" r="${size(n)}" fill="${hue(n)}"/></g>`}
+s+=`<circle r="11" fill="#bd4f2b"/><text y="30" text-anchor="middle" font-size="20">${E(D.me)}</text>`;
+[['Inner circle',.34],['Working orbit',.56],['Outer orbit',.78],['Deep field',.985]].forEach(([t,r])=>s+=`<text y="${f(r*R-7)}" text-anchor="middle" font-size="14" font-style="italic" style="fill:#a5978a" paint-order="stroke" stroke="#faf6ef" stroke-width="5">${t}</text>`);
+const svg=$('#map');svg.innerHTML=s+'<g id="labs"></g>';
+// labels: strongest first, skipped where there is no clear space
+const draw=()=>{const k=Math.max(1,Math.min(2.1,820/(svg.clientWidth||820))),small=k>1.4;
+const boxes=[[-32,-14,64,50]],hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3];
+for(const r of[.34,.56,.78,.985])boxes.push([-50,r*R-20,100,18]);
+const dots=D.nodes.map(n=>{const[x,y]=pt(n),z=size(n);return{id:n.id,b:[x-z,y-z,2*z,2*z]}});
+const need=new Set(D.intros.slice(0,small?2:6).flatMap(m=>[m.a,m.b]).concat(small?[]:D.opportunities.flatMap(o=>o.people||[])));
+let L='';
+const rank=n=>(need.has(n.id)?100:0)+n.value*2+n.strength;
+for(const n of[...D.nodes].filter(n=>small?n.ring==='inner'||need.has(n.id):n.ring!=='deep'||need.has(n.id)).sort((a,b)=>rank(b)-rank(a))){
+ const[x,y]=pt(n),fs=(n.ring==='inner'?17:15)*k,t=n.ring==='inner'||n.name.length<16?n.name:n.name.split(' ').slice(0,2).join(' '),w=t.length*fs*.47,h=fs+1,z=size(n)+4;
+ const opt=[[x+z,y-h/2,'start',x+z],[x-z-w,y-h/2,'end',x-z],[x-w/2,y-z-h,'middle',x],[x-w/2,y+z-2,'middle',x]];
+ let put=false;for(const strict of need.has(n.id)?[1,0]:[1]){if(put)break;const cost=o=>dots.reduce((c,d)=>c+(d.id!==n.id&&hit([o[0],o[1],w,h],d.b)?(need.has(d.id)?9:1):0),0);if(!strict)opt.sort((p,q)=>cost(p)-cost(q));for(const[bx,by,an,tx]of opt){const b=[bx,by,w,h];if(Math.abs(bx)>552||Math.abs(bx+w)>552)continue;
+  if(boxes.some(o=>hit(b,o))||strict&&dots.some(d=>d.id!==n.id&&hit(b,d.b)))continue;
+  boxes.push(b);L+=`<text class="lab" data-id="${E(n.id)}" x="${f(tx)}" y="${f(by+h*.77)}" text-anchor="${an}" font-size="${fs}" style="fill:${n.ring==='inner'?'#2b2622':'#5e544a'}" paint-order="stroke" stroke="#faf6ef" stroke-width="4">${E(t)}</text>`;put=true;break}}}
+$('#labs').innerHTML=L};draw();
+let lastW=svg.clientWidth;const labelRO=new ResizeObserver(()=>{if(Math.abs(svg.clientWidth-lastW)>20){lastW=svg.clientWidth;draw()}});labelRO.observe(svg);
+const light=(ids,i)=>{svg.classList.toggle('fade',!!ids);svg.querySelectorAll('.dot,.lab').forEach(e=>e.classList.toggle('on',!!ids&&ids.includes(e.dataset.id)));svg.querySelectorAll('.arc').forEach(e=>{const m=D.intros[e.dataset.i];e.classList.toggle('on',i!=null?+e.dataset.i===i:!!ids&&(ids.includes(m.a)||ids.includes(m.b)))})};
+const rest=()=>{light(null);svg.querySelector('.arc')?.classList.add('on')};rest();
+svg.addEventListener('pointerover',e=>{const g=e.target.closest('.dot');if(!g)return;const id=g.dataset.id,ms=D.intros.filter(m=>m.a===id||m.b===id);light([id,...ms.flatMap(m=>[m.a,m.b])])});
+svg.addEventListener('pointerleave',rest);
+svg.addEventListener('click',e=>{const g=e.target.closest('.dot');if(g)who(g.dataset.id)});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.dot');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();who(g.dataset.id)}});
+
+// one person
+let back=null;
+const who=id=>{const n=P[id],w=$('#who');if(!n)return;back=document.activeElement;const mx=Math.max(1,...n.trend);
+ const rel=D.intros.filter(m=>m.a===id||m.b===id);
+ w.innerHTML=`<button class="x" aria-label="Close">Close</button><h2>${E(n.name)}</h2><p>${E([n.role,n.org].filter(Boolean).join(', '))}</p>
+<dl><dt>Orbit</dt><dd>${({inner:'Inner circle',working:'Working orbit',outer:'Outer orbit',deep:'Deep field'})[n.ring]}</dd><dt>Last contact</dt><dd>${n.last?dt(n.last)+' ('+ago(n.days)+')':'none found'}</dd><dt>In person or on a call</dt><dd>${n.live}</dd>${n.sent+n.got?`<dt>Messages</dt><dd>${n.sent} from you, ${n.got} from them</dd>`:''}${n.next.length?`<dt>Booked</dt><dd>${n.next.map(x=>dt(x[0])+', '+E(x[1])).join('<br>')}</dd>`:''}</dl>
+${n.count?`<h3 class="cap">Last 12 months</h3><div class="bars">${n.trend.map(v=>`<i style="height:${v/mx*100}%"></i>`).join('')}</div>`:''}
+${n.needs.length?`<h3 class="cap" style="margin-top:18px">Needs</h3><ul>${n.needs.map(x=>`<li>${E(x.text)}<small>${dt(x.date)}${x.src?', '+E(x.src):''}</small></li>`).join('')}</ul>`:''}
+${n.offers.length?`<h3 class="cap" style="margin-top:18px">Can offer</h3><ul>${n.offers.map(x=>`<li>${E(x.text)}</li>`).join('')}</ul>`:''}
+${rel.length?`<h3 class="cap" style="margin-top:18px">Could meet</h3><ul>${rel.map(m=>`<li>${E(nm(m.a===id?m.b:m.a))}, score ${m.score}</li>`).join('')}</ul>`:''}
+${n.recent.length?`<h3 class="cap" style="margin-top:18px">Recent</h3><ul>${n.recent.map(x=>`<li>${E(x.t)||'Untitled'}<small>${dt(x.d)}, ${E(x.s)}</small></li>`).join('')}</ul>`:''}`;
+ w.hidden=false;w.scrollTop=0;w.querySelector('.x').onclick=shut;w.querySelector('.x').focus()};
+const shut=()=>{$('#who').hidden=true;back?.focus?.()};
+addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+
+// lists
+const drafts=a=>(a||[]).map(d=>`<div class="draft"><h3>${E(d.to)}${d.via?', '+E(d.via):''}</h3><pre>${E(d.text)}</pre><button data-copy>Copy</button></div>`).join('');
+const names=a=>(a||[]).filter(i=>P[i]).map(i=>`<button data-who="${E(i)}">${E(nm(i))}</button>`).join('');
+const item=(key,n,h,sub,body,dr,ppl)=>`<details class="it${marks[key]?' done':''}" data-key="${E(key)}"><summary><span class="n">${n}</span><span class="h">${h}<small>${sub}</small></span></summary><div class="in"><div>${body}</div><div>${drafts(dr)}</div><div class="acts">${names(ppl)}<button data-done>${marks[key]?'Undo':'Done'}</button></div></div></details>`;
+const ev=a=>a?.length?`<h3 style="margin-top:12px">Where this comes from</h3><ul>${a.map(x=>`<li>${E(x.text)} <small>${[dt(x.date),E(x.src)].filter(Boolean).join(', ')}</small></li>`).join('')}</ul>`:'';
+const warn=t=>t?`<p class="warn">${E(t)}</p>`:'';
+$('#introductions>div').innerHTML=D.intros.map(m=>item(`i:${m.a}|${m.b}`,m.score,`${E(nm(m.a))} and ${E(nm(m.b))}`,E(m.title||m.why[0].need),
+ `<p>${E(m.text||'')}</p>`+ev(m.why.map(w=>({text:w.need+'. Match: '+w.offer+'.',date:w.need_date,src:w.need_src})))+warn(m.caution),m.drafts,[m.a,m.b])).join('')||'<p>None yet.</p>';
+$('#opportunities>div').innerHTML=D.opportunities.map((o,i)=>item('o:'+o.id,i+1,E(o.title),E(o.sub||''),`<p>${E(o.text)}</p>`+(o.next?`<p><b style="font-weight:500">Next step:</b> ${E(o.next)}</p>`:'')+ev(o.evidence)+warn(o.caution),o.drafts,o.people)).join('');
+$('#favours>div').innerHTML=D.favours.map((o,i)=>item('f:'+o.id,i+1,E(o.title),E(o.sub||''),`<p>${E(o.text||'')}</p><p><b style="font-weight:500">How to repay:</b> ${E(o.repay)}</p>`+ev(o.evidence)+warn(o.caution),o.drafts,o.people)).join('');
+$('#cold>div').innerHTML=D.cold.map(id=>{const n=P[id];return`<button class="row" data-who="${E(id)}"><span>${E(n.name)}</span><span>${E([n.role,n.org].filter(Boolean).join(', '))}</span><span></span><span class="n">${n.days}</span></button>`}).join('')||'<p>Nobody. Good.</p>';
+$('#insights>div').innerHTML=D.insights.map(o=>`<article><span class="big">${E(o.figure)}</span><h3>${E(o.title)}</h3><p>${E(o.text)}</p>${o.next?`<p>${E(o.next)}</p>`:''}</article>`).join('');
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.who)who(b.dataset.who);
+ if('copy'in b.dataset){const pre=b.parentNode.querySelector('pre');try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copied'}catch(_){const r=document.createRange();r.selectNodeContents(pre);const g=getSelection();g.removeAllRanges();g.addRange(r);b.textContent='Selected, press Ctrl+C'}setTimeout(()=>b.textContent='Copy',2500)}
+ if('done'in b.dataset){const d=b.closest('details'),k=d.dataset.key;marks[k]?delete marks[k]:marks[k]=D.as_of;save();d.classList.toggle('done',!!marks[k]);b.textContent=marks[k]?'Undo':'Done';if(marks[k])d.open=false}});
+$('#introductions').addEventListener('pointerover',e=>{const d=e.target.closest('details');if(d){const i=[...d.parentNode.children].indexOf(d);light([D.intros[i].a,D.intros[i].b],i)}});
+$('#introductions').addEventListener('pointerleave',rest);
+
+// everyone
+let all=false;const sorted=[...D.nodes].sort((a,b)=>b.strength-a.strength||(b.last>a.last?1:-1));
+$('#sec').innerHTML='<option value="">All groups</option>'+D.sectors.map(x=>`<option value="${E(x[0])}">${E(x[1])}</option>`).join('');
+const list=()=>{const q=$('#q').value.toLowerCase(),c=$('#sec').value,m=sorted.filter(n=>(!c||n.sector===c)&&(!q||(n.name+' '+n.org+' '+n.role).toLowerCase().includes(q)));
+ const cut=all||q||c?m:m.slice(0,15);$('#rows').innerHTML=cut.map(n=>`<button class="row" data-who="${E(n.id)}"><span>${E(n.name)}</span><span>${E([n.role,n.org].filter(Boolean).join(', '))}</span><span>${({inner:'Inner',working:'Working',outer:'Outer',deep:'Deep field'})[n.ring]}</span><span>${ago(n.days)}</span></button>`).join('')||'<p>No match.</p>';
+ $('#more').hidden=cut.length===m.length;$('#more').textContent=`Show all ${m.length}`};
+$('#q').oninput=list;$('#sec').onchange=list;$('#more').onclick=()=>{all=true;list()};list();
+$('#foot').textContent='Distance from the centre is strength: each contact counts by type (a dinner more than a mail, a mail you were copied on almost nothing) and loses half its weight every 150 days. Ticks you make here stay in this browser.';
+}
+</script></body></html>
