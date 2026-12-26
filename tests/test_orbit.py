@@ -5,7 +5,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from orbit import build, demo, match, people, score, sources
+from orbit import build, demo, ingest, match, people, score, sources
 
 
 class Sources(unittest.TestCase):
@@ -23,6 +23,11 @@ class Sources(unittest.TestCase):
     def test_vcard(self):
         card = "BEGIN:VCARD\nFN:Ana Paz\nitem1.EMAIL;type=INTERNET:Ana@Example.com\nEND:VCARD"
         self.assertEqual(sources.vcards(card)[0]["email"], "ana@example.com")
+
+
+class Privacy(unittest.TestCase):
+    def test_long_numbers_are_masked(self):
+        self.assertEqual(ingest._clean("Cta 1234567890, 2026"), "Cta …7890, 2026")
 
 
 class Identity(unittest.TestCase):

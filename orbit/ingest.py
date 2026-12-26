@@ -25,7 +25,9 @@ def _addr(value: str) -> str:
 
 
 def _clean(text: str) -> str:
-    return re.sub(r"\s+", " ", html.unescape(text or "")).strip()
+    text = re.sub(r"\s+", " ", html.unescape(text or "")).strip()
+    # Account, document and phone numbers: only the last four digits are kept.
+    return re.sub(r"\d{4,}(?=\d{4}(?!\d))", "…", text)
 
 
 def parse_gmail(doc: dict, me: set[str]) -> list[dict]:
