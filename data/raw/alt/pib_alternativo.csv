@@ -1,0 +1,56 @@
+anio,serie,crecimiento_pct,verificacion,fuente_url,nota
+2004,arklems_coremberg,,,https://arklems.org/pbi/,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2004-2013 acum,arklems_coremberg,50.0,websearch_resumen_no_abierto,https://www.redalyc.org/journal/5123/512357697010/html/,Acumulado desde 2004 hasta 2013: ARKLEMS 50% vs base 1993 68% vs base 2004 discontinuada 58%
+2004-2014 acum,arklems_coremberg,49.0,websearch_resumen_no_abierto,https://chequeado.com/ultimas-noticias/zannini-duplicamos-el-pbi-en-diez-anos/,Acumulado 2004-2014 ARKLEMS
+2005,arklems_coremberg,,,https://arklems.org/pbi/,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2006,arklems_coremberg,,,https://arklems.org/pbi/,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2007,arklems_coremberg,,,https://arklems.org/pbi/,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2007-2012 acum,arklems_coremberg,15.9,websearch_resumen_no_abierto,https://arklems.org/wp-content/uploads/2013/08/argentinagdpgrowtharklems2.pdf,"Acumulado 2007-2012 (~3% anual) vs 29,4-30% oficial base 1993 (~5,3% anual)"
+2008,arklems_coremberg,3.0,websearch_resumen_no_abierto,https://infonegocios.info/nota-principal/ni-el-mas-alto-de-la-historia-ni-el-mayor-de-la-region-los-mitos-del-pib-a-tasas-chinas,"vs 6,8% base 1993"
+2009,arklems_coremberg,-3.1,websearch_resumen_no_abierto,https://chequeado.com/el-explicador/tasas-chinas-con-menos-brillo-mitos-secretos-y-sorpresas-sobre-el-crecimiento-del-pbi/,"vs +0,9/+1% oficial base 1993"
+2009,arklems_coremberg,-3.4,websearch_resumen_no_abierto,https://www.redalyc.org/journal/5123/512357697010/html/,"Segunda fuente (articulo academico) da -3,4%; guardo ambas"
+2010,arklems_coremberg,,,https://arklems.org/pbi/,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2011,arklems_coremberg,,,https://arklems.org/pbi/,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2012,arklems_coremberg,1.0,websearch_resumen_no_abierto,https://chequeado.com/el-explicador/tasas-chinas-con-menos-brillo-mitos-secretos-y-sorpresas-sobre-el-crecimiento-del-pbi/,"WebSearch: 'apenas 1% para el investigador' vs 2,2% oficial; otra cita de Coremberg habla de caida en 2012: ambiguo"
+2013,arklems_coremberg,,,https://arklems.org/pbi/,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2014,arklems_coremberg,,,https://arklems.org/pbi/,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2015,arklems_coremberg,,,https://arklems.org/pbi/,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2013,indec_base1993_emae,4.92,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=10.3_ISOM_1993_M_29&limit=5000&format=csv,EMAE base 1993 (promedio anual); el PIB base 1993 no se cerro para 2013 (se paso a base 2004 en mar-2014). Coincide con PIB base 1993 en 2004-2012.
+2004,indec_base1993_oficial,9.03,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=2.1_OGP_1993_A_17&limit=5000&format=csv,PIB a precios de 1993 (serie vieja). Intervenida 2007+: sobreestima. Ultimo anio completo 2012.
+2005,indec_base1993_oficial,9.18,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=2.1_OGP_1993_A_17&limit=5000&format=csv,PIB a precios de 1993 (serie vieja). Intervenida 2007+: sobreestima. Ultimo anio completo 2012.
+2006,indec_base1993_oficial,8.47,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=2.1_OGP_1993_A_17&limit=5000&format=csv,PIB a precios de 1993 (serie vieja). Intervenida 2007+: sobreestima. Ultimo anio completo 2012.
+2007,indec_base1993_oficial,8.65,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=2.1_OGP_1993_A_17&limit=5000&format=csv,PIB a precios de 1993 (serie vieja). Intervenida 2007+: sobreestima. Ultimo anio completo 2012.
+2008,indec_base1993_oficial,6.76,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=2.1_OGP_1993_A_17&limit=5000&format=csv,PIB a precios de 1993 (serie vieja). Intervenida 2007+: sobreestima. Ultimo anio completo 2012.
+2009,indec_base1993_oficial,0.85,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=2.1_OGP_1993_A_17&limit=5000&format=csv,PIB a precios de 1993 (serie vieja). Intervenida 2007+: sobreestima. Ultimo anio completo 2012.
+2010,indec_base1993_oficial,9.16,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=2.1_OGP_1993_A_17&limit=5000&format=csv,PIB a precios de 1993 (serie vieja). Intervenida 2007+: sobreestima. Ultimo anio completo 2012.
+2011,indec_base1993_oficial,8.87,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=2.1_OGP_1993_A_17&limit=5000&format=csv,PIB a precios de 1993 (serie vieja). Intervenida 2007+: sobreestima. Ultimo anio completo 2012.
+2012,indec_base1993_oficial,1.9,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=2.1_OGP_1993_A_17&limit=5000&format=csv,PIB a precios de 1993 (serie vieja). Intervenida 2007+: sobreestima. Ultimo anio completo 2012.
+2004-2014 acum,indec_base2004_primera_version_2014,62.9,websearch_resumen_no_abierto,https://www.laarena.com.ar/el-pais/2016-7-1-4-27-50-todesca-una-suave-recesion,"Acumulado 2004-2014: 62,9% version intervenida vs 45,1% revisada jun-2016"
+2009,indec_base2004_primera_version_2014,0.1,websearch_resumen_no_abierto,https://fortuna.perfil.com/noticias/economia/2016-06-30-179629-la-decada-maquillada-el-indec-de-moreno-y-el-falso-crecimiento-del-pbi.phtml,"Primera version base 2004 (INDEC intervenido, mar-2014); la revision 2016 da -5,9/-6%"
+2004,indec_base2004_revisada,9.03,descarga_directa,https://api.worldbank.org/v2/country/ARG/indicator/NY.GDP.MKTP.KD.ZG?format=json&date=2004,"La base 2004 no tiene 2003; Banco Mundial empalma con base 1993 (9,03%). WB coincide con base 2004 revisada en 2005-2017."
+2005,indec_base2004_revisada,8.85,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=9.1_PP2_2004_A_16&limit=5000&format=csv,"PIB a precios de 2004, serie revisada por el INDEC normalizado (jun-2016 y revisiones posteriores; vintage dic-2026)."
+2006,indec_base2004_revisada,8.05,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=9.1_PP2_2004_A_16&limit=5000&format=csv,"PIB a precios de 2004, serie revisada por el INDEC normalizado (jun-2016 y revisiones posteriores; vintage dic-2026)."
+2007,indec_base2004_revisada,9.01,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=9.1_PP2_2004_A_16&limit=5000&format=csv,"PIB a precios de 2004, serie revisada por el INDEC normalizado (jun-2016 y revisiones posteriores; vintage dic-2026)."
+2008,indec_base2004_revisada,4.06,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=9.1_PP2_2004_A_16&limit=5000&format=csv,"PIB a precios de 2004, serie revisada por el INDEC normalizado (jun-2016 y revisiones posteriores; vintage dic-2026)."
+2009,indec_base2004_revisada,-5.92,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=9.1_PP2_2004_A_16&limit=5000&format=csv,"PIB a precios de 2004, serie revisada por el INDEC normalizado (jun-2016 y revisiones posteriores; vintage dic-2026)."
+2010,indec_base2004_revisada,10.13,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=9.1_PP2_2004_A_16&limit=5000&format=csv,"PIB a precios de 2004, serie revisada por el INDEC normalizado (jun-2016 y revisiones posteriores; vintage dic-2026)."
+2011,indec_base2004_revisada,6.0,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=9.1_PP2_2004_A_16&limit=5000&format=csv,"PIB a precios de 2004, serie revisada por el INDEC normalizado (jun-2016 y revisiones posteriores; vintage dic-2026)."
+2012,indec_base2004_revisada,-1.03,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=9.1_PP2_2004_A_16&limit=5000&format=csv,"PIB a precios de 2004, serie revisada por el INDEC normalizado (jun-2016 y revisiones posteriores; vintage dic-2026)."
+2013,indec_base2004_revisada,2.41,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=9.1_PP2_2004_A_16&limit=5000&format=csv,"PIB a precios de 2004, serie revisada por el INDEC normalizado (jun-2016 y revisiones posteriores; vintage dic-2026)."
+2014,indec_base2004_revisada,-2.51,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=9.1_PP2_2004_A_16&limit=5000&format=csv,"PIB a precios de 2004, serie revisada por el INDEC normalizado (jun-2016 y revisiones posteriores; vintage dic-2026)."
+2015,indec_base2004_revisada,2.73,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=9.1_PP2_2004_A_16&limit=5000&format=csv,"PIB a precios de 2004, serie revisada por el INDEC normalizado (jun-2016 y revisiones posteriores; vintage dic-2026)."
+2016,indec_base2004_revisada,-2.08,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=9.1_PP2_2004_A_16&limit=5000&format=csv,"PIB a precios de 2004, serie revisada por el INDEC normalizado (jun-2016 y revisiones posteriores; vintage dic-2026)."
+2017,indec_base2004_revisada,2.82,calculado_de_descarga,https://apis.datos.gob.ar/series/api/series/?ids=9.1_PP2_2004_A_16&limit=5000&format=csv,"PIB a precios de 2004, serie revisada por el INDEC normalizado (jun-2016 y revisiones posteriores; vintage dic-2026)."
+2004,ojf_iga,,,,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2005,ojf_iga,,,,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2006,ojf_iga,,,,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2007,ojf_iga,,,,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2008,ojf_iga,,,,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2008-2012 prom,ojf_iga,2.4,websearch_resumen_no_abierto,https://gallery.mailchimp.com/222d404b913e27a42549d9601/files/9d8c423b-6ca6-4aa6-8b33-a5a917ececd0/CYP1307.pdf,"Promedio anual 2008-2012 IGA-OJF 2,4% vs INDEC 5,5% (cita de informe JP Morgan)"
+2009,ojf_iga,,,,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2010,ojf_iga,,,,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2011,ojf_iga,,,,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2012,ojf_iga,-0.3,websearch_resumen_no_abierto,https://www.infobae.com/2013/01/17/691919-un-estudio-privado-concluye-que-se-estanco-la-actividad-economica-2012/,Indice General de Actividad de Orlando J. Ferreres
+2013,ojf_iga,,,,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2014,ojf_iga,,,,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)
+2015,ojf_iga,,,,NO OBTENIDO (arklems.org / informes OJF no accesibles desde la sesion)

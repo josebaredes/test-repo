@@ -1,0 +1,85 @@
+periodo,frecuencia,pobreza_pct,origen,nota
+1980,anual,14.8,retropolado_hogares_gba_80s,"Arakaki: 7.1% de HOGARES GBA, llevado a nivel empalmado (personas, metodologia 2016) con corrimiento probit d=0.424 calibrado en 1988-89. CALIDAD BAJA: orden de magnitud. 1984 sin dato."
+1981,anual,11.3,retropolado_hogares_gba_80s,"Arakaki: 5.1% de HOGARES GBA, llevado a nivel empalmado (personas, metodologia 2016) con corrimiento probit d=0.424 calibrado en 1988-89. CALIDAD BAJA: orden de magnitud. 1984 sin dato."
+1982,anual,35.9,retropolado_hogares_gba_80s,"Arakaki: 21.6% de HOGARES GBA, llevado a nivel empalmado (personas, metodologia 2016) con corrimiento probit d=0.424 calibrado en 1988-89. CALIDAD BAJA: orden de magnitud. 1984 sin dato."
+1983,anual,25.9,retropolado_hogares_gba_80s,"Beccaria: 14.2% de HOGARES GBA, llevado a nivel empalmado (personas, metodologia 2016) con corrimiento probit d=0.424 calibrado en 1988-89. CALIDAD BAJA: orden de magnitud. 1984 sin dato."
+1985,anual,25.9,retropolado_hogares_gba_80s,"Arakaki: 14.2% de HOGARES GBA, llevado a nivel empalmado (personas, metodologia 2016) con corrimiento probit d=0.424 calibrado en 1988-89. CALIDAD BAJA: orden de magnitud. 1984 sin dato."
+1986,anual,20.0,retropolado_hogares_gba_80s,"Arakaki: 10.3% de HOGARES GBA, llevado a nivel empalmado (personas, metodologia 2016) con corrimiento probit d=0.424 calibrado en 1988-89. CALIDAD BAJA: orden de magnitud. 1984 sin dato."
+1987,anual,28.0,retropolado_hogares_gba_80s,"Arakaki: 15.7% de HOGARES GBA, llevado a nivel empalmado (personas, metodologia 2016) con corrimiento probit d=0.424 calibrado en 1988-89. CALIDAD BAJA: orden de magnitud. 1984 sin dato."
+1988S1,semestre,42.9,retropolado_gba_probit,INDEC GBA 1988-05 = 29.8% llevado a nivel de la serie comparable con corrimiento probit constante d=0.351 (solape 1992-93). Calidad media-baja: solo GBA.
+1988S2,semestre,45.7,retropolado_gba_probit,INDEC GBA 1988-10 = 32.3% llevado a nivel de la serie comparable con corrimiento probit constante d=0.351 (solape 1992-93). Calidad media-baja: solo GBA.
+1989S1,semestre,38.4,retropolado_gba_probit,INDEC GBA 1989-05 = 25.9% llevado a nivel de la serie comparable con corrimiento probit constante d=0.351 (solape 1992-93). Calidad media-baja: solo GBA.
+1989S2,semestre,61.2,retropolado_gba_probit,INDEC GBA 1989-10 = 47.3% llevado a nivel de la serie comparable con corrimiento probit constante d=0.351 (solape 1992-93). Calidad media-baja: solo GBA.
+1990S1,semestre,56.4,retropolado_gba_probit,INDEC GBA 1990-05 = 42.5% llevado a nivel de la serie comparable con corrimiento probit constante d=0.351 (solape 1992-93). Calidad media-baja: solo GBA.
+1990S2,semestre,47.2,retropolado_gba_probit,INDEC GBA 1990-10 = 33.7% llevado a nivel de la serie comparable con corrimiento probit constante d=0.351 (solape 1992-93). Calidad media-baja: solo GBA.
+1991S1,semestre,41.9,retropolado_gba_probit,INDEC GBA 1991-05 = 28.9% llevado a nivel de la serie comparable con corrimiento probit constante d=0.351 (solape 1992-93). Calidad media-baja: solo GBA.
+1991S2,semestre,33.1,retropolado_gba_probit,INDEC GBA 1991-10 = 21.5% llevado a nivel de la serie comparable con corrimiento probit constante d=0.351 (solape 1992-93). Calidad media-baja: solo GBA.
+1992S1,semestre,29.7,cedlas_comparable,"Onda 1992-05 EPH puntual, metodologia 2016 hacia atras"
+1992S2,semestre,29.1,cedlas_comparable,"Onda 1992-10 EPH puntual, metodologia 2016 hacia atras"
+1993S1,semestre,28.3,cedlas_comparable,"Onda 1993-05 EPH puntual, metodologia 2016 hacia atras"
+1993S2,semestre,26.9,cedlas_comparable,"Onda 1993-10 EPH puntual, metodologia 2016 hacia atras"
+1994S1,semestre,27.9,cedlas_comparable,"Onda 1994-05 EPH puntual, metodologia 2016 hacia atras"
+1994S2,semestre,29.6,cedlas_comparable,"Onda 1994-10 EPH puntual, metodologia 2016 hacia atras"
+1995S1,semestre,34.9,cedlas_comparable,"Onda 1995-05 EPH puntual, metodologia 2016 hacia atras"
+1995S2,semestre,38.5,cedlas_comparable,"Onda 1995-10 EPH puntual, metodologia 2016 hacia atras"
+1996S1,semestre,39.1,cedlas_comparable,"Onda 1996-05 EPH puntual, metodologia 2016 hacia atras"
+1996S2,semestre,40.2,cedlas_comparable,"Onda 1996-10 EPH puntual, metodologia 2016 hacia atras"
+1997S1,semestre,39.2,cedlas_comparable,"Onda 1997-05 EPH puntual, metodologia 2016 hacia atras"
+1997S2,semestre,36.7,cedlas_comparable,"Onda 1997-10 EPH puntual, metodologia 2016 hacia atras"
+1998S1,semestre,37.1,cedlas_comparable,"Onda 1998-05 EPH puntual, metodologia 2016 hacia atras"
+1998S2,semestre,39.3,cedlas_comparable,"Onda 1998-10 EPH puntual, metodologia 2016 hacia atras"
+1999S1,semestre,39.2,cedlas_comparable,"Onda 1999-05 EPH puntual, metodologia 2016 hacia atras"
+1999S2,semestre,38.8,cedlas_comparable,"Onda 1999-10 EPH puntual, metodologia 2016 hacia atras"
+2000S1,semestre,40.3,cedlas_comparable,"Onda 2000-05 EPH puntual, metodologia 2016 hacia atras"
+2000S2,semestre,40.5,cedlas_comparable,"Onda 2000-10 EPH puntual, metodologia 2016 hacia atras"
+2001S1,semestre,45.3,cedlas_comparable,"Onda 2001-05 EPH puntual, metodologia 2016 hacia atras"
+2001S2,semestre,45.6,cedlas_comparable,"Onda 2001-10 EPH puntual, metodologia 2016 hacia atras"
+2002S1,semestre,60.1,cedlas_comparable,"Onda 2002-05 EPH puntual, metodologia 2016 hacia atras"
+2002S2,semestre,65.5,cedlas_comparable,"Onda 2002-10 EPH puntual, metodologia 2016 hacia atras"
+2003S1,semestre,62.0,cedlas_comparable,"Onda 2003-05 EPH puntual, metodologia 2016 hacia atras"
+2003S2,semestre,57.7,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2004S1,semestre,55.3,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2004S2,semestre,50.0,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2005S1,semestre,48.7,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2005S2,semestre,44.5,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2006S1,semestre,41.5,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2006S2,semestre,38.0,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2007S1,semestre,35.6,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2007S2,semestre,36.7,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2008S1,semestre,34.6,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2008S2,semestre,34.2,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2009S1,semestre,33.0,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2009S2,semestre,30.4,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2010S1,semestre,30.0,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2010S2,semestre,29.4,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2011S1,semestre,27.3,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2011S2,semestre,26.0,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2012S1,semestre,27.2,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2012S2,semestre,26.4,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2013S1,semestre,26.4,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2013S2,semestre,26.1,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2014S1,semestre,30.3,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2014S2,semestre,32.0,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2015S1,semestre,29.8,cedlas_comparable,"EPH continua, metodologia 2016 hacia atras"
+2015S2,semestre,31.0,interpolado,Sin EPH publicada (3T2015-1T2016). Promedio de 2015S1 (CEDLAS) y 2T2016 (INDEC)
+2016S1,semestre,32.2,indec_2T2016,Solo 2do trimestre 2016 (INDEC); no hubo 1T2016
+2016S2,semestre,30.3,indec_metodologia_2016,Oficial
+2017S1,semestre,28.6,indec_metodologia_2016,Oficial
+2017S2,semestre,25.7,indec_metodologia_2016,Oficial
+2018S1,semestre,27.3,indec_metodologia_2016,Oficial
+2018S2,semestre,32.0,indec_metodologia_2016,Oficial
+2019S1,semestre,35.4,indec_metodologia_2016,Oficial
+2019S2,semestre,35.5,indec_metodologia_2016,Oficial
+2020S1,semestre,40.9,indec_metodologia_2016,Oficial
+2020S2,semestre,42.0,indec_metodologia_2016,Oficial
+2021S1,semestre,40.6,indec_metodologia_2016,Oficial
+2021S2,semestre,37.3,indec_metodologia_2016,Oficial
+2022S1,semestre,36.5,indec_metodologia_2016,Oficial
+2022S2,semestre,39.2,indec_metodologia_2016,Oficial
+2023S1,semestre,40.1,indec_metodologia_2016,Oficial
+2023S2,semestre,41.7,indec_metodologia_2016,Oficial
+2024S1,semestre,52.9,indec_metodologia_2016,Oficial
+2024S2,semestre,38.1,indec_metodologia_2016,Oficial
+2025S1,semestre,31.6,indec_metodologia_2016,Oficial
+2025S2,semestre,28.2,indec_metodologia_2016,Oficial
+2026S1,semestre,32.3,indec_metodologia_2016,Oficial (provisorio)
