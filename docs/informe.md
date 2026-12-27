@@ -46,6 +46,15 @@ Primer pase. Variable a explicar: % de votos positivos del oficialismo nacional 
 
 Conclusión para predecir: la economía mueve a todos los grupos en la misma dirección y en magnitud parecida. Lo que distingue a los grupos es el piso de cada espacio político, no la sensibilidad a la economía.
 
+## Oficialismos provinciales (gobernadores, 233 elecciones, 1987-2025)
+
+- El oficialismo provincial gana el 79% de las veces y saca 50% en promedio. Es mucho más estable que el nacional.
+- Que el gobernador en ejercicio sea candidato suma 5 o 6 puntos.
+- La economía nacional casi no pesa: un punto de crecimiento suma 0,1 puntos y no se distingue de cero. Separando por alineamiento, a los gobernadores del mismo espacio que el presidente les suma 0,2 y a los no alineados nada; ninguno de los dos es estadísticamente claro.
+- El ICG sí separa: desde 2003, cada punto de ICG suma 4 puntos a los gobernadores alineados con la Nación y resta 4 a los no alineados. El efecto sobre los no alineados es el más firme.
+- Economía provincial: cada punto que el desempleo de la provincia sube por encima del promedio del país resta medio punto al oficialismo provincial. El producto provincial y el empleo registrado no muestran efecto (solo hay datos desde 2007).
+- La clasificación de alineamiento es curada a mano y tiene casos discutibles (radicales K, Misiones, Córdoba, Salta 2019); están anotados en `data/raw/elecciones_gobernador.csv`.
+
 ## Precisión del predictor
 
 | Modelo | Elecciones | Error típico fuera de muestra |
@@ -80,4 +89,4 @@ Entre el peor y el mejor escenario hay 6 puntos, del mismo orden que el error de
 - Los datos electorales anteriores a 2003 y posteriores a 2019 vienen de Wikipedia, no de la Justicia Electoral. Los totales nacionales coinciden con los oficiales.
 - Los rasgos por departamento son de los censos 2010 y 2022; no hay NBI 2010 por departamento.
 - No se pudo bajar la base de microdatos del ICG (sexo, edad, educación del encuestado), que permitiría medir grupos de votantes directamente.
-- Falta el módulo de gobernadores (oficialismos provinciales).
+- En gobernadores, 8 elecciones bajo intervención federal quedan afuera por no tener oficialismo provincial definible.

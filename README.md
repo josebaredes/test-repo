@@ -18,6 +18,7 @@ python src/06_panel_nacional.py && python src/07_modelo_nacional.py
 python src/08_panel_provincia.py && python src/09_modelo_provincia.py
 python src/10_panel_depto.py && python src/11_modelo_depto.py
 python src/12_predictor.py && python src/13_graficos.py
+python src/14_modelo_gobernadores.py
 ```
 
 Los datos electorales y provinciales ya están en `data/`. Los crudos pesados (cachés de Wikipedia, descargas de INDEC) no se versionan; los regeneran `src/01_*`, `src/02_elecciones_*`, `src/02_prov_*` y `data/raw/alt/_build_alt.py`.
