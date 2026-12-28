@@ -16,6 +16,12 @@ class Sources(unittest.TestCase):
                          [("2025-11-09", "out"), ("2025-11-19", "in")])
         self.assertEqual({g["people"][0]["name"] for g in got}, {"Sam Reed"})
 
+    def test_my_name_matches_with_or_without_accents(self):
+        chat = "[1/19/25, 9:42:56 AM] René: hola\n[1/19/25, 11:49:58 AM] Sam Reed: buenas"
+        got = sources.whatsapp_chat(chat, {"rene"})
+        self.assertEqual([(g["people"][0]["name"], g["direction"], g["group"]) for g in got],
+                         [("Sam Reed", "both", False)])
+
     def test_whatsapp_formats_and_direction(self):
         chat = ("12/01/2026, 10:15 - Ana Paz: hi\n12/01/2026, 10:16 - Alex: hello\n"
                 "[13/1/26, 9:05:01 p. m.] Ana Paz: later\n")
@@ -77,6 +83,12 @@ class Scoring(unittest.TestCase):
         self.assertAlmostEqual(s["strength"], 2.0)
         many = score.person_score([self.one("email_in", 1, n=n) for n in range(50)], now)
         self.assertEqual(score.ring(many["strength"]), "working")
+
+    def test_steady_two_way_chat_can_be_inner(self):
+        now = date(2026, 1, 1)
+        chats = lambda way: [{**self.one("chat", n, n=n), "dir": way} for n in range(20)]
+        self.assertEqual(score.ring(score.person_score(chats("both"), now)["strength"]), "inner")
+        self.assertEqual(score.ring(score.person_score(chats("in"), now)["strength"]), "working")
 
     def test_same_day_event_and_recording_count_once(self):
         s = score.person_score([self.one("meeting", 3), self.one("call", 3)], date(2026, 1, 1))

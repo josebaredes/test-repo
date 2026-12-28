@@ -14,6 +14,8 @@ from email.header import decode_header, make_header
 from email.utils import getaddresses, parsedate_to_datetime
 from pathlib import Path
 
+from .people import fold
+
 MSG = re.compile(
     r"^\u200e?\[?(\d{1,2})[/.](\d{1,2})[/.](\d{2,4}),?\s+(\d{1,2}):(\d{2})(?::\d{2})?"
     r"\s*([ap]\.?\s?m\.?)?\]?\s*(?:-\s*)?([^:]{1,60}): (.*)$", re.I)
@@ -38,12 +40,12 @@ def linkedin_connections(text: str) -> list[dict]:
 
 
 def linkedin_messages(text: str, me_names: set[str]) -> list[dict]:
-    me = {n.lower() for n in me_names}
+    me = {fold(n) for n in me_names}
     out = []
     for n, r in enumerate(_csv(text, "CONVERSATION ID")):
         sender = (r.get("FROM") or "").strip()
         to = [x.strip() for x in (r.get("TO") or "").split(",") if x.strip()]
-        outgoing = sender.lower() in me
+        outgoing = fold(sender) in me
         others = to if outgoing else [sender]
         ts = (r.get("DATE") or "").replace(" UTC", "").replace(" ", "T")
         if not ts or not sender:
@@ -51,7 +53,7 @@ def linkedin_messages(text: str, me_names: set[str]) -> list[dict]:
         out.append({"id": f"linkedin:{r.get('CONVERSATION ID')}:{ts}:{n}", "source": "linkedin",
                     "kind": "chat", "ts": ts, "title": r.get("CONVERSATION TITLE") or "LinkedIn",
                     "text": (r.get("CONTENT") or "")[:400], "direction": "out" if outgoing else "in",
-                    "people": [{"email": "", "name": o} for o in others if o.lower() not in me],
+                    "people": [{"email": "", "name": o} for o in others if fold(o) not in me],
                     "cc": []})
     return out
 
@@ -64,7 +66,7 @@ def _month_first(text: str) -> bool:
 
 def whatsapp_chat(text: str, me_names: set[str], chat: str = "", month_first: bool | None = None) -> list[dict]:
     """One interaction per person and day, so a chatty thread does not drown the rest."""
-    me = {n.lower() for n in me_names} | {"you"}  # browser exporters write "You"
+    me = {fold(n) for n in me_names} | {"you"}  # browser exporters write "You"
     if month_first is None:
         month_first = _month_first(text)
     rows, senders = [], set()
@@ -84,12 +86,12 @@ def whatsapp_chat(text: str, me_names: set[str], chat: str = "", month_first: bo
             continue
         who = who.strip()
         rows.append((ts, who, body))
-        if who.lower() not in me:
+        if fold(who) not in me:
             senders.add(who)
     group = len(senders) > 1
     days: dict[tuple, dict] = {}
     for ts, who, body in rows:
-        mine = who.lower() in me
+        mine = fold(who) in me
         # In a group, my own messages are not aimed at one person.
         for person in ([] if mine and group else senders if mine else [who]):
             d = days.setdefault((ts.date(), person), {"in": 0, "out": 0, "ts": ts, "text": body})

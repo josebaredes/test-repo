@@ -82,7 +82,9 @@ def person_score(ts: list[dict], as_of: date) -> dict:
     strength = sum(t["w"] * 0.5 ** ((as_of - t["d"]).days / HALF_LIFE) for t in kept)
     live = sum(t["w"] * 0.5 ** ((as_of - t["d"]).days / HALF_LIFE) for t in kept
                if t["kind"] in ("meeting", "call", "social"))
-    if live < 1.5:                       # mail alone never makes an inner circle
+    talk = sum(t["w"] * 0.5 ** ((as_of - t["d"]).days / HALF_LIFE) for t in kept
+               if t["kind"] == "chat" and t["dir"] == "both")
+    if live + talk / 5 < 1.5:            # mail alone never makes an inner circle; a steady two-way chat can
         strength = min(strength, RINGS[0][1] - 0.5)
     direct = [t for t in kept if t["kind"] != "copied"] or kept
     sent = sum(t["kind"] == "email_out" or t["kind"] == "chat" and t["dir"] != "in" for t in kept)
