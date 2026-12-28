@@ -3,13 +3,15 @@
 Uso:
   python src/12_predictor.py                      # escenarios predefinidos para octubre de 2027
   python src/12_predictor.py --pib-anio 3 --pib-anio-previo 1 --inf-mensual 1.5 --inf-12m 22 \
-         --salario-real 2 --brecha 5 --tcr-var 0 --presidencial 1 --meses-mandato 46 [--icg 2.1]
+         --salario-real 2 --brecha 5 --tcr-var 0 --presidencial 1 --meses-mandato 46 [--icg 2.1] [--icc 42]
 
 Tres modelos, todos sobre el % de votos positivos del oficialismo en diputados nacionales:
   A. Economía (1985-2025, 21 elecciones): crecimiento acumulado de 2 años + aceleración reciente de la inflación + tipo de elección.
   B. ICG (2003-2025, 12 elecciones): ICG del mes previo + crecimiento de 2 años. Si no se pasa --icg, se proyecta desde el
      último ICG observado, sumando el cambio que predice la ecuación mensual economía -> ICG.
-  C. Promedio de A y B.
+  C. ICC (2003-2025, 12 elecciones): Índice de Confianza del Consumidor (UTDT) del mes previo + crecimiento de 2 años.
+     Se proyecta igual que el ICG si no se pasa --icc.
+  Combinado: promedio de A, B y C.
 El intervalo usa el error de predicción dejando una elección afuera (no el ajuste dentro de la muestra)."""
 import argparse, numpy as np, pandas as pd, statsmodels.api as sm, statsmodels.formula.api as smf
 from math import erf, sqrt
@@ -21,16 +23,19 @@ def ajustar(df, vars_):
     r = sm.OLS(z[Y], sm.add_constant(z[vars_])).fit()
     e = [z[Y][i] - float(sm.OLS(z.drop(i)[Y], sm.add_constant(z.drop(i)[vars_])).fit().predict(sm.add_constant(z[vars_], has_constant="add").iloc[[i]]).iloc[0]) for i in range(len(z))]
     return r, float(np.sqrt(np.mean(np.square(e))))
-VA, VB = ["pib_2a", "linf_acel_corta", "presidencial"], ["icg_utdt", "pib_2a"]
-mA, rmseA = ajustar(x, VA); mB, rmseB = ajustar(x, VB)
+VA, VB, VC = ["pib_2a", "linf_acel_corta", "presidencial"], ["icg_utdt", "pib_2a"], ["icc_utdt", "pib_2a"]
+mA, rmseA = ajustar(x, VA); mB, rmseB = ajustar(x, VB); mC, rmseC = ajustar(x, VC)
 icg["meses2"] = icg.meses ** 2
 ICG_X = ["log_inf_m", "emae_var_12m", "salario_real_var_12m", "brecha", "meses", "meses2"]
 mI = smf.ols("icg_utdt ~ " + " + ".join(ICG_X) + " + C(presidencia)", icg.dropna(subset=ICG_X + ["icg_utdt"])).fit()
 # ancla: último ICG observado (promedio de 3 meses) y condiciones económicas del último mes con datos completos
 ult = icg.dropna(subset=ICG_X).iloc[-1]
 ICG_HOY = float(icg.icg_utdt.dropna().tail(3).mean())
+ICC_X = ["log_inf_m", "emae_var_12m", "salario_real_var_12m", "meses", "meses2"]
+mK = smf.ols("icc_utdt ~ " + " + ".join(ICC_X) + " + C(presidencia)", icg.dropna(subset=ICC_X + ["icc_utdt"])).fit()
+ICC_HOY = float(icg.icc_utdt.dropna().tail(3).mean())
 L = lambda v: np.log1p(v / 100) * 100
-def predecir(pib_anio, pib_anio_previo, inf_mensual, inf_12m, salario_real, brecha, tcr_var, presidencial, meses_mandato, icg_valor=None, presidencia="Milei"):
+def predecir(pib_anio, pib_anio_previo, inf_mensual, inf_12m, salario_real, brecha, tcr_var, presidencial, meses_mandato, icg_valor=None, icc_valor=None, presidencia="Milei"):
     pib_2a = ((1 + pib_anio / 100) * (1 + pib_anio_previo / 100) - 1) * 100
     inf_3m_anual = ((1 + inf_mensual / 100) ** 12 - 1) * 100
     acel = L(inf_3m_anual) - L(inf_12m)
@@ -41,21 +46,26 @@ def predecir(pib_anio, pib_anio_previo, inf_mensual, inf_12m, salario_real, brec
         # ICG proyectado = ICG de hoy + cambio que predice la ecuación mensual entre las condiciones de hoy y las del escenario
         icg_valor = float(np.clip(ICG_HOY + sum(mI.params[k] * (esc[k] - ult[k]) for k in ICG_X), 0.3, 4.0))
     b = float(mB.predict(pd.DataFrame([{"const": 1, "icg_utdt": icg_valor, "pib_2a": pib_2a}]))[0])
-    c = (a + b) / 2; sd = (rmseA + rmseB) / 2
+    if icc_valor is None:
+        esc = {"log_inf_m": np.log10(max(inf_mensual, 0.1)), "emae_var_12m": pib_anio, "salario_real_var_12m": salario_real, "meses": meses_mandato, "meses2": meses_mandato ** 2}
+        icc_valor = float(np.clip(ICC_HOY + sum(mK.params[k] * (esc[k] - ult[k]) for k in ICC_X), 25, 65))
+    k = float(mC.predict(pd.DataFrame([{"const": 1, "icc_utdt": icc_valor, "pib_2a": pib_2a}]))[0])
+    c = (a + b + k) / 3; sd = (rmseA + rmseB + rmseC) / 3
     P = lambda u: 1 - 0.5 * (1 + erf((u - c) / (sd * sqrt(2))))
-    return dict(pib_2a=pib_2a, acel_inflacion=acel, icg=icg_valor, modelo_A_economia=a, modelo_B_icg=b, combinado=c,
+    return dict(pib_2a=pib_2a, acel_inflacion=acel, icg=icg_valor, icc=icc_valor, modelo_A_economia=a, modelo_B_icg=b, modelo_C_icc=k, combinado=c,
                 piso_80=c - 1.28 * sd, techo_80=c + 1.28 * sd, prob_mas_de_40=P(40), prob_mas_de_45=P(45))
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     for k, d in (("pib-anio", None), ("pib-anio-previo", None), ("inf-mensual", None), ("inf-12m", None), ("salario-real", 0.0), ("brecha", 0.0), ("tcr-var", 0.0),
-                 ("presidencial", 1), ("meses-mandato", 46), ("icg", None)):
+                 ("presidencial", 1), ("meses-mandato", 46), ("icg", None), ("icc", None)):
         ap.add_argument("--" + k, type=float, default=d)
     a = ap.parse_args()
     print(f"Modelo A: {dict(mA.params.round(3))} | error típico fuera de muestra {rmseA:.1f} pts | n={int(mA.nobs)}")
     print(f"ICG de hoy (prom. 3 meses) {ICG_HOY:.2f} | ecuación ICG: {dict(mI.params[ICG_X].round(4))} | último mes completo {ult.fecha.date()}")
     print(f"Modelo B: {dict(mB.params.round(3))} | error típico fuera de muestra {rmseB:.1f} pts | n={int(mB.nobs)}")
+    print(f"ICC de hoy (prom. 3 meses) {ICC_HOY:.1f} | Modelo C: {dict(mC.params.round(3))} | error típico fuera de muestra {rmseC:.1f} pts | n={int(mC.nobs)}")
     if a.pib_anio is not None:
-        r = predecir(a.pib_anio, a.pib_anio_previo, a.inf_mensual, a.inf_12m, a.salario_real, a.brecha, a.tcr_var, int(a.presidencial), a.meses_mandato, a.icg)
+        r = predecir(a.pib_anio, a.pib_anio_previo, a.inf_mensual, a.inf_12m, a.salario_real, a.brecha, a.tcr_var, int(a.presidencial), a.meses_mandato, a.icg, a.icc)
         print(pd.Series(r).round(2).to_string())
     else:
         # Escenarios para la presidencial de octubre de 2027 (supuestos, no pronósticos macro). 2026 se toma del EMAE ene-ago: ~1%.

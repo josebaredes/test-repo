@@ -18,6 +18,12 @@ Primer pase. Variable a explicar: % de votos positivos del oficialismo nacional 
 - La relación ajustada es más chata: 27 + 6,6 x ICG. Cada punto de ICG vale 6 o 7 puntos de voto, no 20.
 - ICG más crecimiento da un error típico de 4,8 puntos, parecido al modelo económico puro.
 
+**5 bis. El Índice de Confianza del Consumidor (ICC, UTDT) predice parecido al ICG y no le agrega.**
+- Correlación con el voto en diputados: 0,74 (13 elecciones, 2001-2025). Solo, erra 5,7 puntos, igual que el ICG solo.
+- Con crecimiento erra 5,6 (13 elecciones); el ICG con crecimiento, 4,8. Con los dos índices juntos el ICC queda con coeficiente casi cero.
+- A diferencia del ICG, el ICC responde claramente a toda la economía, mes a mes: inflación (pasar de 1% a 10% mensual le resta 9,5 puntos sobre un índice que ronda 40-50), actividad (+0,3 por punto) y salario real (+0,2 por punto). La respuesta es casi idéntica en Capital, GBA e Interior.
+- Queda en el predictor como tercer modelo, promediado con los otros dos.
+
 **6. Qué mueve al ICG, mes a mes (2005-2026, 250 meses).** Con efecto fijo por presidencia:
 - Pasar de 1% a 10% de inflación mensual resta 0,64 puntos de ICG (Gervasoni y De Leo reportan 0,46).
 - El ICG cae durante el mandato y recupera algo al final.
@@ -64,19 +70,22 @@ Conclusión para predecir: la economía mueve a todos los grupos en la misma dir
 | Crecimiento + aceleración de inflación | 21 | 5,6 |
 | Crecimiento + aceleración de inflación + tipo de elección | 21 | 4,4 |
 | ICG + crecimiento | 12 | 4,8 |
+| ICC + crecimiento | 13 | 5,6 |
 
 El error se mide prediciendo cada elección sin usarla para estimar. El modelo de 4,4 puntos salió mejor entre unas 600 combinaciones probadas, así que ese número es optimista; el error real esperable está más cerca de 5 o 6 puntos. Los peores errores: 1995 (Menem sacó 8 más que lo previsto), 2001 (la Alianza 9 menos), 2017 (Cambiemos 9 más).
 
 ## Escenarios para octubre de 2027
 
-Son supuestos macro, no pronósticos. El 2026 se toma en +1% por el EMAE de enero a agosto. El ICG de partida es 1,98 (promedio de los últimos tres meses).
+Son supuestos macro, no pronósticos. El 2026 se toma en +1% por el EMAE de enero a agosto. El ICG de partida es 1,98 y el ICC 40,7 (promedio de los últimos tres meses).
 
-| Escenario | PIB 2027 | Inflación mensual | Voto oficialismo | Rango 80% |
-|---|---|---|---|---|
-| Recesión con rebrote inflacionario | -2,5% | 4,0% | 37,9% | 32 a 44 |
-| Estancamiento | +0,5% | 2,0% | 40,4% | 35 a 46 |
-| Recuperación moderada | +3,0% | 1,5% | 42,0% | 36 a 48 |
-| Crecimiento fuerte con desinflación | +5,5% | 0,8% | 43,7% | 38 a 50 |
+| Escenario | PIB 2027 | Inflación mensual | Voto oficialismo | Rango 80% | Economía | ICG | ICC |
+|---|---|---|---|---|---|---|---|
+| Recesión con rebrote inflacionario | -2,5% | 4,0% | 37,0% | 31 a 43 | 38,0 | 37,7 | 35,3 |
+| Estancamiento | 0,5% | 2,0% | 39,8% | 33 a 46 | 41,0 | 39,9 | 38,4 |
+| Recuperación moderada | 3,0% | 1,5% | 41,5% | 35 a 48 | 42,6 | 41,4 | 40,6 |
+| Crecimiento fuerte con desinflación | 5,5% | 0,8% | 43,6% | 37 a 50 | 44,2 | 43,2 | 43,3 |
+
+Las tres últimas columnas son los modelos por separado; el voto es su promedio. La proyección del ICG y del ICC parte del último dato y suma lo que predice la economía, incluida la mejora de fin de mandato que muestran los dos índices en presidencias anteriores.
 
 Entre el peor y el mejor escenario hay 6 puntos, del mismo orden que el error del modelo: la economía mueve el resultado, pero no lo define sola. La versión por provincia está en `output/escenarios_2027_provincia.csv` (resultado de 2025 más el cambio nacional previsto).
 

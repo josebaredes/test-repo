@@ -1,0 +1,16 @@
+indice                icc_capital  icc_gba  icc_interior  icc_utdt
+variable                                                          
+brecha                      0.065    0.050         0.064     0.057
+emae_var_12m                0.330    0.321         0.301     0.317
+log_inf_m                  -9.027   -9.215       -10.178    -9.492
+meses                      -0.423   -0.647        -0.608    -0.600
+meses2                      0.010    0.015         0.013     0.014
+salario_real_var_12m        0.182    0.243         0.240     0.233
+indice                icc_capital  icc_gba  icc_interior  icc_utdt
+variable                                                          
+brecha                        3.2      2.1           2.9       2.6
+emae_var_12m                  2.9      3.3           3.2       3.2
+log_inf_m                    -3.2     -3.5          -3.9      -3.6
+meses                        -3.2     -4.3          -5.1      -4.4
+meses2                        3.6      4.5           5.2       4.6
+salario_real_var_12m          2.3      3.2           3.3       3.1
