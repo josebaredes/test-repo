@@ -20,6 +20,19 @@ class Sources(unittest.TestCase):
         text = "Notes:\n\"x\"\n\nFirst Name,Last Name,URL,Email Address,Company,Position,Connected On\nAna,Paz,u,,Acme,CEO,1 Jan 2026\n"
         self.assertEqual(sources.linkedin_connections(text)[0]["org"], "Acme")
 
+    def test_mbox_headers_direction_and_newsletters(self):
+        mail = ("From x\nFrom: =?utf-8?q?Ana_P=C3=A1z?= <Ana@a.com>\nTo: me@x.com\nDate: Mon, 5 Jan 2026 10:00:00 -0300\n"
+                "Subject: Hi\nMessage-ID: <1>\n\nsecret body\n\n"
+                "From x\nFrom: me@x.com\nTo: ana@a.com\nDate: Tue, 6 Jan 2026 10:00:00 -0300\nMessage-ID: <2>\n\nb\n\n"
+                "From x\nFrom: shop@s.com\nTo: me@x.com\nDate: Tue, 6 Jan 2026 10:00:00 -0300\n"
+                "List-Unsubscribe: <u>\nMessage-ID: <3>\n\nb\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "m.mbox").write_text(mail)
+            got = ingest.load_dir(Path(tmp), {"me@x.com"})
+        self.assertEqual([i["direction"] for i in got], ["in", "out"])
+        self.assertEqual(got[0]["people"], [{"email": "ana@a.com", "name": "Ana Páz"}])
+        self.assertNotIn("secret", str(got))
+
     def test_vcard(self):
         card = "BEGIN:VCARD\nFN:Ana Paz\nitem1.EMAIL;type=INTERNET:Ana@Example.com\nEND:VCARD"
         self.assertEqual(sources.vcards(card)[0]["email"], "ana@example.com")

@@ -172,8 +172,12 @@ def load_dir(raw: Path, me: set[str], me_names: set[str] = frozenset()) -> list[
     """Parse every dump in a folder. Overlapping dumps are fine: ids dedupe them."""
     seen: dict[str, dict] = {}
     for path in _files(raw):
-        text = path.read_text(encoding="utf-8", errors="replace")
-        for item in parse_text(text, me, me_names, path.stem):
+        if path.suffix.lower() == ".mbox":
+            items = sources.mbox(path, me)
+        else:
+            items = parse_text(path.read_text(encoding="utf-8", errors="replace"), me, me_names, path.stem)
+        for item in items:
+            item["title"] = _clean(item["title"])
             seen.setdefault(item["id"], item)
     return sorted(seen.values(), key=lambda i: i["ts"])
 
@@ -182,6 +186,8 @@ def load_contacts(raw: Path) -> list[dict]:
     """Address books: LinkedIn Connections.csv and .vcf files."""
     out = []
     for path in _files(raw):
+        if path.suffix.lower() == ".mbox":
+            continue
         text = path.read_text(encoding="utf-8", errors="replace")
         if "BEGIN:VCARD" in text[:200]:
             out += sources.vcards(text)

@@ -32,6 +32,7 @@ git-ignored. Keep it that way: the output names real people.
 | LinkedIn | `Connections.csv` and `messages.csv` from "Get a copy of your data" |
 | WhatsApp | "Export chat" without media, one `.txt` per chat |
 | Contacts | `.vcf` |
+| Any mailbox | `.mbox`, for example from Google Takeout. Only headers are read |
 | Anything else | `{"interactions": [{id, source, kind, ts, title, people}]}` |
 
 WhatsApp dates are read as day/month.
@@ -42,7 +43,8 @@ WhatsApp dates are read as day/month.
 emails, aliases, titles as regexes, role, org, value 1 to 3, needs, offers),
 `exclude`, `social`, `light`, `categories`, `work_sectors`.
 A need or offer is `{tag, text, date, src, weight}`; equal tags match. People with
-the same `circle` are never introduced to each other.
+the same `circle` are never introduced to each other. `ring` (`inner`, `working`,
+`outer`) sets a minimum for someone you know better than your mailbox shows.
 
 `data/suggestions.json`: `intros` keyed `"id|id"`, `opportunities`, `favours`,
 `insights`. Text can use counted values such as `{social_last4}`.

@@ -7,8 +7,12 @@ from __future__ import annotations
 
 import csv
 import io
+import mailbox
 import re
 from datetime import datetime
+from email.header import decode_header, make_header
+from email.utils import getaddresses, parsedate_to_datetime
+from pathlib import Path
 
 MSG = re.compile(
     r"^\u200e?\[?(\d{1,2})[/.](\d{1,2})[/.](\d{2,4}),?\s+(\d{1,2}):(\d{2})(?::\d{2})?"
@@ -100,4 +104,35 @@ def vcards(text: str) -> list[dict]:
         if get("FN"):
             out.append({"name": get("FN"), "email": get("EMAIL").lower(),
                         "org": get("ORG").strip(";").replace(";", ", "), "role": get("TITLE")})
+    return out
+
+
+def mbox(path: Path, me: set[str]) -> list[dict]:
+    """A Google Takeout mailbox. Only headers are used; bodies are never kept."""
+    def text(value) -> str:
+        try:
+            return str(make_header(decode_header(str(value or ""))))
+        except (LookupError, UnicodeError, ValueError):
+            return str(value or "")
+
+    out = []
+    for n, m in enumerate(mailbox.mbox(path, create=False)):
+        try:
+            ts = parsedate_to_datetime(str(m["Date"])).isoformat()
+        except (TypeError, ValueError):
+            continue
+        def people(*headers):
+            pairs = getaddresses([str(v) for h in headers for v in m.get_all(h, [])])
+            return [{"email": a.lower(), "name": text(name)} for name, a in pairs if "@" in a]
+        sender, to, cc = people("From")[:1], people("To"), people("Cc", "Bcc")
+        if not sender or m["List-Unsubscribe"]:      # newsletters
+            continue
+        outgoing = sender[0]["email"] in me
+        direct, weak = (to, cc) if outgoing else (sender, to + cc)
+        near = {p["email"] for p in direct}
+        out.append({"id": "mail:" + str(m["Message-ID"] or f"{path.stem}:{n}").strip(), "source": "gmail",
+                    "kind": "email", "ts": ts, "title": re.sub(r"\s+", " ", text(m["Subject"])).strip(),
+                    "text": "", "direction": "out" if outgoing else "in",
+                    "people": [p for p in direct if p["email"] not in me],
+                    "cc": [p for p in weak if p["email"] not in me | near]})
     return out

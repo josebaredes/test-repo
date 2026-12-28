@@ -43,6 +43,11 @@ def build(raw: Path, profile: dict, notes: dict, as_of: date) -> dict:
     light = re.compile(profile["light"], re.I) if profile.get("light") else None
     past, future = score.touches(items, reg, as_of, flag, light)
     scores = {pid: score.person_score(t, as_of) for pid, t in past.items()}
+    # "I know this person better than my mailbox does": a ring set by hand.
+    for pid, p in reg.people.items():
+        if p.get("ring") and pid in scores:
+            floor = dict(score.RINGS)[p["ring"]] * 1.5
+            scores[pid]["strength"] = max(scores[pid]["strength"], floor)
 
     nodes = []
     for pid, p in reg.people.items():
@@ -69,7 +74,8 @@ def build(raw: Path, profile: dict, notes: dict, as_of: date) -> dict:
 
     # Important people who used to be close enough to call and have gone quiet.
     cold = [n for n in nodes if n["value"] >= 3 and n["sector"] not in ("team", "earlier")
-            and n["days"] is not None and n["days"] >= 75 and not n["next"]]
+            and n["days"] is not None and n["days"] >= 75 and not n["next"]
+            and not reg.people[n["id"]].get("ring")]
     cold.sort(key=lambda n: -n["days"])
 
     known = [i for i in items if score.day(i["ts"]) <= as_of]
