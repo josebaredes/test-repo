@@ -1,0 +1,22 @@
+anio,tipo,oficialismo,voto_dip,pred,error,pred_economia,pred_icg,pred_icc
+1985,legis,UCR · Alfonsín,43.6,45.3,-1.7,45.3,,
+1987,legis,UCR · Alfonsín,37.2,34.3,3.0,34.3,,
+1989,presi,UCR · Angeloz,29.2,32.6,-3.3,32.6,,
+1991,legis,PJ · Menem,40.9,42.1,-1.2,42.1,,
+1993,legis,PJ · Menem,43.5,42.9,0.5,42.9,,
+1995,presi,PJ · Menem,49.4,41.1,8.3,41.1,,
+1997,legis,PJ · Menem,36.4,41.9,-5.5,41.9,,
+1999,presi,PJ · Duhalde,38.6,40.4,-1.8,40.4,,
+2001,legis,Alianza · De la Rúa,22.7,31.7,-9.0,31.5,,31.9
+2003,presi,PJ · Kirchner (gob. Duhalde),37.5,34.0,3.5,40.2,30.3,31.5
+2005,legis,FPV · Kirchner,41.5,47.2,-5.7,44.4,48.8,48.4
+2007,presi,FPV · C. Kirchner,46.5,46.3,0.3,50.3,44.2,44.4
+2009,legis,FPV · C. Kirchner,29.4,33.7,-4.4,31.7,35.9,33.7
+2011,presi,FPV · C. Kirchner,52.4,47.2,5.2,48.7,45.2,47.6
+2013,legis,FPV · C. Kirchner,33.0,37.3,-4.3,33.5,38.6,39.8
+2015,presi,FPV · Scioli,37.4,40.6,-3.2,40.3,37.6,43.8
+2017,legis,Cambiemos · Macri,41.8,38.1,3.6,32.3,43.0,39.1
+2019,presi,JxC · Macri,40.4,34.6,5.8,36.4,35.1,32.3
+2021,legis,FdT · A. Fernández,34.1,34.5,-0.5,32.8,36.6,34.2
+2023,presi,UxP · Massa,37.9,37.5,0.4,39.9,35.3,37.3
+2025,legis,LLA · Milei,40.7,36.1,4.6,34.4,39.3,34.4
