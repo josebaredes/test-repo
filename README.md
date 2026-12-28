@@ -19,6 +19,7 @@ python src/08_panel_provincia.py && python src/09_modelo_provincia.py
 python src/10_panel_depto.py && python src/11_modelo_depto.py
 python src/12_predictor.py && python src/13_graficos.py
 python src/14_modelo_gobernadores.py && python src/15_icc_economia.py
+python src/16_icg_grupos.py   # requiere data/raw/icg_microdatos/base_historica_icg.dta (se pide en el sitio de la UTDT; no versionado)
 ```
 
 Los datos electorales y provinciales ya están en `data/`. Los crudos pesados (cachés de Wikipedia, descargas de INDEC) no se versionan; los regeneran `src/01_*`, `src/02_elecciones_*`, `src/02_prov_*` y `data/raw/alt/_build_alt.py`.

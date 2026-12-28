@@ -1,0 +1,113 @@
+meses: 299 | correlación con el ICG publicado: 1.0 | dif. media abs.: 0.001
+presidencia                                   dimension  Duhalde  Kirchner  CFK 1  CFK 2  Macri  A. Fernández  Milei
+Mujer                                              Sexo     0.68      2.41   1.61   1.73   2.33          1.69   2.16
+Varón                                              Sexo     0.78      2.54   1.83   1.98   2.18          1.72   2.56
+18 a 29                                            Edad     0.63      2.38   1.78   2.04   2.01          1.75   2.65
+30 a 49                                            Edad     0.75      2.53   1.75   1.89   2.09          1.75   2.22
+50 o más                                           Edad     0.78      2.48   1.59   1.67   2.52          1.64   2.41
+Primario                                      Educación     0.88      2.61   1.80   1.95   1.98          1.97   1.88
+Secundario                                    Educación     0.79      2.53   1.74   1.88   2.17          1.71   2.31
+Terciario o universitario                     Educación     0.62      2.37   1.65   1.77   2.40          1.65   2.47
+CABA                                               Zona     0.75      2.32   1.58   1.60   2.46          1.63   2.20
+Interior                                           Zona     0.66      2.54   1.64   1.80   2.38          1.63   2.56
+Prov. Buenos Aires                                 Zona     0.79      2.46   1.86   2.00   1.97          1.89   2.02
+Empeoró                    Situación económica personal     0.63      1.78   0.87   0.75   1.15          1.02   1.13
+Igual                      Situación económica personal     0.94      2.47   1.68   1.88   3.10          2.12   3.12
+Mejoró                     Situación económica personal     1.18      3.07   2.82   3.33   3.58          2.89   3.94
+
+== todas las presidencias
+variable                                                   log_inf_m  emae_var_12m  salario_real_var_12m  brecha
+dimension grupo                                                                                                 
+Sexo      Mujer                                               -0.527         0.004                 0.009  -0.001
+          Varón                                               -0.553         0.008                 0.008  -0.001
+          DIFERENCIA Mujer - Varón                             0.026        -0.004                 0.000  -0.000
+Edad      18 a 29                                             -0.532         0.005                 0.015  -0.003
+          30 a 49                                             -0.625         0.008                 0.010   0.000
+          50 o más                                            -0.499         0.006                 0.005  -0.002
+          DIFERENCIA 18 a 29 - 50 o más                       -0.033        -0.001                 0.010  -0.001
+Educación Primario                                            -0.575         0.014                 0.009  -0.000
+          Secundario                                          -0.592         0.006                 0.010  -0.001
+          Terciario o universitario                           -0.508         0.005                 0.008  -0.001
+          DIFERENCIA Primario - Terciario o universitario     -0.066         0.009                 0.001   0.001
+Zona      CABA                                                -0.449         0.005                 0.008  -0.001
+          Interior                                            -0.544         0.006                 0.008  -0.001
+          Prov. Buenos Aires                                  -0.578         0.007                 0.010  -0.001
+          DIFERENCIA CABA - Prov. Buenos Aires                 0.128        -0.001                -0.003  -0.000
+variable                                                   log_inf_m  emae_var_12m  salario_real_var_12m  brecha
+dimension grupo                                                                                                 
+Sexo      DIFERENCIA Mujer - Varón                               0.5          -2.3                   0.3    -0.0
+Edad      DIFERENCIA 18 a 29 - 50 o más                         -0.3          -0.3                   3.1    -0.8
+Educación DIFERENCIA Primario - Terciario o universitario       -0.7           3.3                   0.4     0.6
+Zona      DIFERENCIA CABA - Prov. Buenos Aires                   1.8          -0.6                  -1.4    -0.1
+
+== gobiernos peronistas
+variable                                                   log_inf_m  emae_var_12m  salario_real_var_12m  brecha
+dimension grupo                                                                                                 
+Sexo      Mujer                                               -0.925         0.003                 0.014  -0.005
+          Varón                                               -0.994         0.006                 0.013  -0.005
+          DIFERENCIA Mujer - Varón                             0.069        -0.004                 0.001   0.000
+Edad      18 a 29                                             -0.833         0.003                 0.016  -0.008
+          30 a 49                                             -1.135         0.006                 0.014  -0.004
+          50 o más                                            -0.887         0.004                 0.009  -0.004
+          DIFERENCIA 18 a 29 - 50 o más                        0.054        -0.001                 0.007  -0.004
+Educación Primario                                            -0.949         0.014                 0.014  -0.005
+          Secundario                                          -1.006         0.003                 0.015  -0.005
+          Terciario o universitario                           -0.922         0.003                 0.012  -0.004
+          DIFERENCIA Primario - Terciario o universitario     -0.027         0.011                 0.002  -0.001
+Zona      CABA                                                -0.832         0.004                 0.012  -0.004
+          Interior                                            -0.905         0.004                 0.012  -0.005
+          Prov. Buenos Aires                                  -1.065         0.006                 0.015  -0.005
+          DIFERENCIA CABA - Prov. Buenos Aires                 0.232        -0.002                -0.003   0.001
+variable                                                   log_inf_m  emae_var_12m  salario_real_var_12m  brecha
+dimension grupo                                                                                                 
+Sexo      DIFERENCIA Mujer - Varón                               1.0          -2.2                   0.4     0.7
+Edad      DIFERENCIA 18 a 29 - 50 o más                          0.5          -0.3                   1.9    -2.6
+Educación DIFERENCIA Primario - Terciario o universitario       -0.3           4.0                   0.5    -0.4
+Zona      DIFERENCIA CABA - Prov. Buenos Aires                   2.5          -0.7                  -0.9     0.8
+
+== gobiernos no peronistas
+variable                                                   log_inf_m  emae_var_12m  salario_real_var_12m  brecha
+dimension grupo                                                                                                 
+Sexo      Mujer                                                0.203         0.063                -0.013  -0.005
+          Varón                                                0.064         0.061                -0.011  -0.006
+          DIFERENCIA Mujer - Varón                             0.139         0.002                -0.001   0.001
+Edad      18 a 29                                             -0.119         0.044                -0.003  -0.004
+          30 a 49                                              0.076         0.064                -0.007  -0.005
+          50 o más                                             0.251         0.070                -0.019  -0.008
+          DIFERENCIA 18 a 29 - 50 o más                       -0.370        -0.025                 0.016   0.003
+Educación Primario                                             0.052         0.041                -0.005  -0.002
+          Secundario                                           0.159         0.072                -0.014  -0.005
+          Terciario o universitario                            0.117         0.059                -0.012  -0.007
+          DIFERENCIA Primario - Terciario o universitario     -0.065        -0.018                 0.006   0.005
+Zona      CABA                                                 0.260         0.077                -0.018  -0.007
+          Interior                                             0.112         0.060                -0.013  -0.006
+          Prov. Buenos Aires                                   0.106         0.060                -0.008  -0.006
+          DIFERENCIA CABA - Prov. Buenos Aires                 0.154         0.017                -0.010  -0.001
+variable                                                   log_inf_m  emae_var_12m  salario_real_var_12m  brecha
+dimension grupo                                                                                                 
+Sexo      DIFERENCIA Mujer - Varón                               1.2           0.2                  -0.3     0.2
+Edad      DIFERENCIA 18 a 29 - 50 o más                         -2.6          -2.3                   3.1     1.2
+Educación DIFERENCIA Primario - Terciario o universitario       -0.3          -1.3                   1.1     1.3
+Zona      DIFERENCIA CABA - Prov. Buenos Aires                   1.1           1.7                  -2.2    -0.4
+sit_g         Empeoró  Igual  Mejoró  brecha Mejoró - Empeoró
+presidencia                                                  
+A. Fernández     1.02   2.12    2.89                     1.87
+CFK 1            0.87   1.68    2.82                     1.95
+CFK 2            0.75   1.88    3.33                     2.58
+De la Rúa        0.77   1.16    1.10                     0.33
+Duhalde          0.63   0.94    1.18                     0.55
+Kirchner         1.78   2.47    3.07                     1.28
+Macri            1.15   3.10    3.58                     2.43
+Milei            1.13   3.12    3.94                     2.81
+dimension                     grupo  promedio_empeoro  log_inf_m  emae_var_12m  salario_real_var_12m  brecha  t_log_inf_m  t_emae_var_12m  t_salario_real_var_12m  t_brecha
+     Sexo                     Mujer             39.31       4.33         -0.16                 -0.43   -0.01         1.11           -0.98                   -3.02     -0.39
+     Sexo                     Varón             35.84       1.23         -0.29                 -0.47   -0.00         0.36           -1.80                   -3.21     -0.14
+     Edad                   18 a 29             27.41       2.54         -0.24                 -0.42   -0.01         0.75           -1.67                   -3.00     -0.28
+     Edad                   30 a 49             38.78       2.13         -0.20                 -0.52   -0.03         0.54           -1.21                   -3.30     -0.87
+     Edad                  50 o más             42.26       5.04         -0.20                 -0.43   -0.00         1.32           -1.23                   -2.87     -0.07
+Educación                  Primario             42.24       4.81         -0.24                 -0.42   -0.01         1.03           -1.52                   -2.36     -0.29
+Educación                Secundario             38.33       2.77         -0.21                 -0.44   -0.02         0.70           -1.29                   -2.74     -0.57
+Educación Terciario o universitario             36.18       2.82         -0.21                 -0.47   -0.00         0.85           -1.35                   -3.59     -0.01
+     Zona                      CABA             41.02       5.10         -0.35                 -0.35   -0.01         1.56           -2.42                   -2.52     -0.44
+     Zona                  Interior             36.11       2.74         -0.15                 -0.47   -0.01         0.77           -0.93                   -3.36     -0.16
+     Zona        Prov. Buenos Aires             39.74       2.02         -0.30                 -0.46   -0.01         0.49           -1.93                   -2.88     -0.34

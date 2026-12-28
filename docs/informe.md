@@ -52,6 +52,41 @@ Primer pase. Variable a explicar: % de votos positivos del oficialismo nacional 
 
 Conclusión para predecir: la economía mueve a todos los grupos en la misma dirección y en magnitud parecida. Lo que distingue a los grupos es el piso de cada espacio político, no la sensibilidad a la economía.
 
+### Grupos de votantes con los microdatos del ICG (317.817 encuestados, 2001-2026)
+
+La base de la UTDT trae sexo, edad, educación y zona de cada encuestado. El promedio mensual de los microdatos reproduce exacto el ICG publicado. Gráfico: `output/g5_icg_por_grupo.png`.
+
+**El piso de cada grupo depende de quién gobierna.** ICG promedio (escala 0 a 5):
+
+| Grupo | Kirchner | CFK 1 | CFK 2 | Macri | A. Fernández | Milei |
+|---|---|---|---|---|---|---|
+| Primario | 2,61 | 1,80 | 1,95 | 1,98 | 1,97 | 1,88 |
+| Terciario o universitario | 2,37 | 1,65 | 1,77 | 2,40 | 1,65 | 2,47 |
+| 18 a 29 años | 2,38 | 1,78 | 2,04 | 2,01 | 1,75 | 2,65 |
+| 50 años o más | 2,48 | 1,59 | 1,67 | 2,52 | 1,64 | 2,41 |
+| Mujer | 2,41 | 1,61 | 1,73 | 2,33 | 1,69 | 2,16 |
+| Varón | 2,54 | 1,83 | 1,98 | 2,18 | 1,72 | 2,56 |
+| CABA | 2,32 | 1,58 | 1,60 | 2,46 | 1,63 | 2,20 |
+| Prov. de Buenos Aires | 2,46 | 1,86 | 2,00 | 1,97 | 1,89 | 2,02 |
+| Interior | 2,54 | 1,64 | 1,80 | 2,38 | 1,63 | 2,56 |
+
+- Educación: con gobiernos peronistas los de menor educación confían más (0,2 a 0,3 puntos); con Macri y Milei se invierte (0,4 y 0,6 a favor de los más educados).
+- Edad: los mayores de 50 fueron la base de Macri; con Milei los que más confían son los menores de 30.
+- Sexo: con Milei la diferencia entre varones y mujeres es 0,4 puntos, la mayor de la serie. Con Macri las mujeres confiaban algo más.
+- Zona: la provincia de Buenos Aires es la más favorable a los peronistas y la menos favorable a Macri y Milei. El Interior es donde Milei tiene más confianza.
+
+**La reacción a la economía es casi igual en todos los grupos.** Regresión sobre los encuestados individuales, con la misma especificación mensual del punto 6:
+- Inflación: pasar de 1% a 10% mensual resta entre 0,50 y 0,63 puntos de ICG en todos los grupos de sexo, edad y educación. Ninguna diferencia entre grupos es estadísticamente clara. La única que se acerca: CABA reacciona menos (-0,45) que la provincia de Buenos Aires (-0,58).
+- Salario real: los jóvenes reaccionan tres veces más que los mayores de 50 (0,015 contra 0,005 por punto de salario real). Es la diferencia más firme de todas, aunque chica en magnitud: 10 puntos de salario real mueven 0,15 el ICG de los jóvenes.
+- Actividad: los de educación primaria reaccionan más (0,014 contra 0,005 por punto), también chico.
+- Con gobiernos no peronistas la inflación no mueve al ICG en ningún grupo y la actividad los mueve a todos por igual (cerca de 0,06 por punto).
+
+**Lo que más separa es cómo le fue a cada uno.** Quienes dicen que su situación económica mejoró en el último año tienen entre 1,3 y 2,8 puntos más de ICG que quienes dicen que empeoró. La distancia creció: 1,3 con Kirchner, 2,6 con CFK 2, 2,4 con Macri, 2,8 con Milei. Parte de eso es al revés de lo que parece: quien apoya al gobierno tiende a decir que le fue mejor, así que no se puede leer como efecto puro del bolsillo.
+
+**Quién dice que le fue peor.** En promedio, 42% de los mayores de 50 y de los de educación primaria dice que empeoró, contra 27% de los jóvenes y 36% de los universitarios. Cada punto de caída del salario real suma cerca de 0,45 puntos al porcentaje que dice que empeoró, parejo en todos los grupos.
+
+La variable de región de la base (AMBA, Pampeana, Cuyo, NOA, NEA, Patagonia) solo está completa entre 2010 y 2023 y no se usó.
+
 ## Oficialismos provinciales (gobernadores, 233 elecciones, 1987-2025)
 
 - El oficialismo provincial gana el 79% de las veces y saca 50% en promedio. Es mucho más estable que el nacional.
@@ -97,5 +132,4 @@ Entre el peor y el mejor escenario hay 6 puntos, del mismo orden que el error de
 - La pobreza anterior a 1988 es de calidad baja, y la brecha cambiaria de 1985 y 1987 falta.
 - Los datos electorales anteriores a 2003 y posteriores a 2019 vienen de Wikipedia, no de la Justicia Electoral. Los totales nacionales coinciden con los oficiales.
 - Los rasgos por departamento son de los censos 2010 y 2022; no hay NBI 2010 por departamento.
-- No se pudo bajar la base de microdatos del ICG (sexo, edad, educación del encuestado), que permitiría medir grupos de votantes directamente.
 - En gobernadores, 8 elecciones bajo intervención federal quedan afuera por no tener oficialismo provincial definible.

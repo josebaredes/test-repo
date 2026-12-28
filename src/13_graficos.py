@@ -42,3 +42,16 @@ for _, r in g.iterrows(): ax.annotate(int(r.anio), (r.icg_utdt, r.voto_dip), tex
 ax.set_xlabel("ICG (UTDT) del mes previo a la elección"); ax.set_ylabel("% del oficialismo en diputados"); ax.legend(frameon=False)
 ax.set_title("El ICG acompaña al voto, pero la regla x20 exagera los extremos", loc="left", fontsize=11)
 fig.tight_layout(); fig.savefig("output/g4_icg_vs_voto.png", dpi=200); plt.close(fig)
+# 5. ICG por grupo de votante y presidencia (microdatos UTDT)
+n = pd.read_csv("output/icg_grupos_nivel_por_presidencia.csv", index_col=0)
+P = ["Kirchner", "CFK 1", "CFK 2", "Macri", "A. Fernández", "Milei"]
+fig, axs = plt.subplots(1, 4, figsize=(15, 4.4), sharey=True)
+for ax, dim in zip(axs, ["Sexo", "Edad", "Educación", "Zona"]):
+    t = n[n.dimension == dim][P]
+    for (g, r), c in zip(t.iterrows(), [B, O, A]):
+        ax.plot(range(len(P)), r.values, color=c, lw=2, marker="o", ms=6, markeredgecolor="white", label=g)
+    ax.set_xticks(range(len(P))); ax.set_xticklabels(P, rotation=45, ha="right"); ax.set_title(dim, loc="left", fontsize=11)
+    ax.legend(frameon=False, fontsize=9, loc="lower left"); ax.set_ylim(0.8, 2.8)
+axs[0].set_ylabel("ICG promedio (escala 0 a 5)")
+fig.suptitle("Confianza en el gobierno por grupo: el orden entre grupos se invierte según quién gobierna", x=0.01, ha="left", fontsize=12)
+fig.tight_layout(); fig.savefig("output/g5_icg_por_grupo.png", dpi=200); plt.close(fig)
