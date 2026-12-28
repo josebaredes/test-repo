@@ -35,7 +35,7 @@ git-ignored. Keep it that way: the output names real people.
 | Any mailbox | `.mbox`, for example from Google Takeout. Only headers are read |
 | Anything else | `{"interactions": [{id, source, kind, ts, title, people}]}` |
 
-WhatsApp dates are read as day/month.
+WhatsApp dates can be day/month or month/day; a chat with no day above 12 is read as day/month.
 
 ## Files you write (or an assistant writes for you)
 

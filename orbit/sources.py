@@ -56,9 +56,17 @@ def linkedin_messages(text: str, me_names: set[str]) -> list[dict]:
     return out
 
 
-def whatsapp_chat(text: str, me_names: set[str], chat: str = "", month_first: bool = False) -> list[dict]:
+def _month_first(text: str) -> bool:
+    """Phones write 25/12 or 12/25. A number above 12 settles it; otherwise day first."""
+    pairs = [(int(m[1]), int(m[2])) for m in map(MSG.match, text.replace("\u202f", " ").splitlines()) if m]
+    return any(b > 12 for _, b in pairs) and not any(a > 12 for a, _ in pairs)
+
+
+def whatsapp_chat(text: str, me_names: set[str], chat: str = "", month_first: bool | None = None) -> list[dict]:
     """One interaction per person and day, so a chatty thread does not drown the rest."""
-    me = {n.lower() for n in me_names}
+    me = {n.lower() for n in me_names} | {"you"}  # browser exporters write "You"
+    if month_first is None:
+        month_first = _month_first(text)
     rows, senders = [], set()
     for line in text.splitlines():
         m = MSG.match(line.replace("\u202f", " "))

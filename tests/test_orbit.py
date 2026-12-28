@@ -9,6 +9,13 @@ from orbit import build, demo, ingest, match, people, score, sources
 
 
 class Sources(unittest.TestCase):
+    def test_whatsapp_month_first_and_you(self):
+        chat = "[11/9/25, 9:42:56 AM] You: hola\n[11/19/25, 11:49:58 AM] Sam Reed: buenas"
+        got = sources.whatsapp_chat(chat, {"Alex"})
+        self.assertEqual([(g["ts"][:10], g["direction"]) for g in got],
+                         [("2025-11-09", "out"), ("2025-11-19", "in")])
+        self.assertEqual({g["people"][0]["name"] for g in got}, {"Sam Reed"})
+
     def test_whatsapp_formats_and_direction(self):
         chat = ("12/01/2026, 10:15 - Ana Paz: hi\n12/01/2026, 10:16 - Alex: hello\n"
                 "[13/1/26, 9:05:01 p. m.] Ana Paz: later\n")
