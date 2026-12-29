@@ -125,6 +125,13 @@ class Page(unittest.TestCase):
         self.assertNotIn("/*DATA*/null", page)
         json.loads(re.search(r"const D=(.*);\n", page).group(1))
 
+    def test_linkedin_messages_with_quoted_header(self):
+        from orbit import sources
+        text = ('"CONVERSATION ID","CONVERSATION TITLE","FROM","TO","DATE","CONTENT"\n'
+                '"c1","","Ana Paz","Me Self","2026-01-05 10:00:00 UTC","Hi,\nsecond line"\n')
+        rows = sources.linkedin_messages(text, {"Me Self"})
+        self.assertEqual([(r["people"][0]["name"], r["direction"]) for r in rows], [("Ana Paz", "in")])
+
 
 if __name__ == "__main__":
     unittest.main()

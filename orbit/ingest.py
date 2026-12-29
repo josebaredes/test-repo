@@ -136,7 +136,7 @@ def parse_text(text: str, me: set[str], me_names: set[str] = frozenset(), name: 
     stripped = text.lstrip("\ufeff \r\n\t")
     if re.match(r"\[\d+\]:\s*\n\s+- id: ", stripped):
         return parse_fireflies(text, me)
-    if stripped.startswith("CONVERSATION ID"):
+    if stripped.lstrip('"').startswith("CONVERSATION ID"):
         return sources.linkedin_messages(text, me_names)
     if any(sources.MSG.match(l.replace("\u202f", " ")) for l in stripped.splitlines()[:20]):
         return sources.whatsapp_chat(text, me_names, chat=name)

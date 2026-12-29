@@ -24,7 +24,7 @@ MSG = re.compile(
 def _csv(text: str, first: str) -> list[dict]:
     """LinkedIn puts free-text notes above the header row; skip them."""
     lines = text.lstrip("\ufeff").splitlines()
-    start = next((n for n, l in enumerate(lines) if l.upper().startswith(first)), None)
+    start = next((n for n, l in enumerate(lines) if l.lstrip('"').upper().startswith(first)), None)
     return [] if start is None else list(csv.DictReader(io.StringIO("\n".join(lines[start:]))))
 
 
