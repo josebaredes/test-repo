@@ -35,3 +35,16 @@ ax.legend(frameon=False, loc="upper left", ncol=3, fontsize=9.5)
 ax.set_title(f"Predictor contra resultado, 1985-2025: error típico {rmse:.1f} puntos".replace(".", ","), loc="left", fontsize=12, pad=14)
 fig.text(0.01, 0.01, "Predicción: promedio de los modelos disponibles en cada elección (economía en todas; ICG desde 2003; ICC desde 2001), estimados sin la elección que se predice. Etiqueta: oficialismo · presidente o candidato presidencial.", fontsize=8, color=T2)
 fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig("output/g6_predictor_historico.png", dpi=200)
+
+# prueba en tiempo real: cada elección se predice con modelos estimados solo con las anteriores
+rows = []
+for i in range(len(x)):
+    r = {"anio": x.anio[i], "voto": x.voto_dip[i], "media_historica": x.voto_dip.iloc[:i].mean() if i >= 7 else np.nan}
+    for k, v in M.items():
+        z = x.iloc[:i].dropna(subset=v)
+        if len(z) >= len(v) + 4 and x.loc[i, v].notna().all():
+            r[k] = float(sm.OLS(z.voto_dip, sm.add_constant(z[v])).fit().predict(sm.add_constant(x[v], has_constant="add").iloc[[i]]).iloc[0])
+    rows.append(r)
+t = pd.DataFrame(rows); t["pred"] = t[list(M)].mean(axis=1); t = t.dropna(subset=["pred"]); t["error"] = t.voto - t.pred
+t.round(2).to_csv("output/predictor_tiempo_real.csv", index=False)
+print("tiempo real: RMSE", round(np.sqrt((t.error ** 2).mean()), 2), "| media histórica", round(np.sqrt(((t.voto - t.media_historica) ** 2).mean()), 2), "| n", len(t))

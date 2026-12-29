@@ -139,6 +139,10 @@ Predicción del promedio de los modelos disponibles en cada elección (economía
 | 2023 presidencial | UxP · Massa | 37,5 | 37,9 | +0,4 |
 | 2025 legislativa | LLA · Milei | 36,1 | 40,7 | +4,6 |
 
+### Prueba en tiempo real
+
+Otra forma de medirlo: estimar el modelo solo con las elecciones anteriores y predecir la siguiente, como si se hubiera usado en su momento. En las 14 elecciones de 1999 a 2025 el error típico es 4,1 puntos, contra 7,3 de predecir el promedio histórico. Solo el modelo económico erra 4,8. Vale una salvedad: las variables se eligieron mirando toda la historia, así que la prueba es limpia en los coeficientes pero no en la elección de variables. Detalle en `output/predictor_tiempo_real.csv`.
+
 ## Voto presidencial y candidatura del presidente
 
 **El voto a presidente del oficialismo es casi igual a su voto en diputados cuando va unificado.** En 7 de las 9 presidenciales la diferencia fue menor a 2 puntos. Las dos excepciones son 1989 (la fórmula sacó 7,8 puntos más que la lista de diputados) y 2003 (el PJ fue dividido en tres candidatos: Kirchner sacó 22,2 y las listas peronistas sumaron 37,5). Por eso el predictor de diputados sirve también como predictor del voto presidencial, salvo que el oficialismo se parta.
