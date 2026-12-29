@@ -38,7 +38,9 @@ class Sources(unittest.TestCase):
                 "Subject: Hi\nMessage-ID: <1>\n\nsecret body\n\n"
                 "From x\nFrom: me@x.com\nTo: ana@a.com\nDate: Tue, 6 Jan 2026 10:00:00 -0300\nMessage-ID: <2>\n\nb\n\n"
                 "From x\nFrom: shop@s.com\nTo: me@x.com\nDate: Tue, 6 Jan 2026 10:00:00 -0300\n"
-                "List-Unsubscribe: <u>\nMessage-ID: <3>\n\nb\n")
+                "List-Unsubscribe: <u>\nMessage-ID: <3>\n\nb\n\n"
+                "From x\nFrom: scam@s.com\nTo: me@x.com\nDate: Tue, 6 Jan 2026 10:00:00 -0300\n"
+                "X-Gmail-Labels: =?UTF-8?Q?Spam,No_le=C3=ADdos?=\nMessage-ID: <4>\n\nb\n")
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "m.mbox").write_text(mail)
             got = ingest.load_dir(Path(tmp), {"me@x.com"})

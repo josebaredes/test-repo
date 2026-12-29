@@ -117,6 +117,10 @@ def vcards(text: str) -> list[dict]:
     return out
 
 
+# Takeout's "All mail Including Spam and Trash" names labels in the account's language.
+SKIP_LABELS = {"spam", "trash", "drafts", "draft", "papelera", "borradores", "borrador"}
+
+
 def mbox(path: Path, me: set[str]) -> list[dict]:
     """A Google Takeout mailbox. Only headers are used; bodies are never kept."""
     def text(value) -> str:
@@ -136,6 +140,9 @@ def mbox(path: Path, me: set[str]) -> list[dict]:
             return [{"email": a.lower(), "name": text(name)} for name, a in pairs if "@" in a]
         sender, to, cc = people("From")[:1], people("To"), people("Cc", "Bcc")
         if not sender or m["List-Unsubscribe"]:      # newsletters
+            continue
+        labels = {x.strip().strip('"').lower() for x in text(m["X-Gmail-Labels"]).split(",")}
+        if labels & SKIP_LABELS:
             continue
         outgoing = sender[0]["email"] in me
         direct, weak = (to, cc) if outgoing else (sender, to + cc)
