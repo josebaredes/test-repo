@@ -85,6 +85,8 @@ La base de la UTDT trae sexo, edad, educación y zona de cada encuestado. El pro
 
 **Quién dice que le fue peor.** En promedio, 42% de los mayores de 50 y de los de educación primaria dice que empeoró, contra 27% de los jóvenes y 36% de los universitarios. Cada punto de caída del salario real suma cerca de 0,45 puntos al porcentaje que dice que empeoró, parejo en todos los grupos.
 
+**El ICG de un grupo no se puede traducir a voto de ese grupo.** Lo probé donde se puede verificar: las tres zonas del ICG (CABA, provincia de Buenos Aires, Interior) tienen voto real conocido en las 12 elecciones de 2003 a 2025. Estimar el voto de cada zona a partir de cuánto se aparta su ICG del promedio nacional erra 9,5 puntos, casi lo mismo que suponer que las tres zonas votan igual que el país (10,9). El caso más claro es CABA: con gobiernos peronistas su ICG era apenas más bajo que el promedio, pero el voto al oficialismo era 14 a 35 puntos menor al que eso implicaría; con Milei en 2025 pasó lo contrario. El voto depende de contra quién se compite en cada lugar, y eso el ICG no lo mide. Por eso el informe no da votos estimados por sexo, edad o educación: harían falta encuestas poselectorales o resultados por mesa cruzados con el censo. Detalle en `output/voto_grupo_calibracion.csv`.
+
 La variable de región de la base (AMBA, Pampeana, Cuyo, NOA, NEA, Patagonia) solo está completa entre 2010 y 2023 y no se usó.
 
 ## Oficialismos provinciales (gobernadores, 233 elecciones, 1987-2025)
