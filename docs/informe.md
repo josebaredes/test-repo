@@ -109,6 +109,44 @@ La variable de región de la base (AMBA, Pampeana, Cuyo, NOA, NEA, Patagonia) so
 
 El error se mide prediciendo cada elección sin usarla para estimar. El modelo de 4,4 puntos salió mejor entre unas 600 combinaciones probadas, así que ese número es optimista; el error real esperable está más cerca de 5 o 6 puntos. Los peores errores: 1995 (Menem sacó 8 más que lo previsto), 2001 (la Alianza 9 menos), 2017 (Cambiemos 9 más).
 
+### Desempeño elección por elección
+
+![Predictor contra resultado](../output/g6_predictor_historico.png)
+
+Predicción del promedio de los modelos disponibles en cada elección (economía en todas, ICC desde 2001, ICG desde 2003), estimados sin la elección que se predice. Error típico 4,3 puntos, igual en presidenciales (4,3) que en legislativas (4,4). En 13 de las 21 elecciones el error fue menor a 4,5 puntos.
+
+| Elección | Oficialismo | Predicho | Sacó | Diferencia |
+|---|---|---|---|---|
+| 1985 legislativa | UCR · Alfonsín | 45,3 | 43,6 | -1,7 |
+| 1987 legislativa | UCR · Alfonsín | 34,3 | 37,2 | +3,0 |
+| 1989 presidencial | UCR · Angeloz | 32,6 | 29,2 | -3,3 |
+| 1991 legislativa | PJ · Menem | 42,1 | 40,9 | -1,2 |
+| 1993 legislativa | PJ · Menem | 42,9 | 43,5 | +0,5 |
+| 1995 presidencial | PJ · Menem | 41,1 | 49,4 | +8,3 |
+| 1997 legislativa | PJ · Menem | 41,9 | 36,4 | -5,5 |
+| 1999 presidencial | PJ · Duhalde | 40,4 | 38,6 | -1,8 |
+| 2001 legislativa | Alianza · De la Rúa | 31,7 | 22,7 | -9,0 |
+| 2003 presidencial | PJ · Kirchner (gob. Duhalde) | 34,0 | 37,5 | +3,5 |
+| 2005 legislativa | FPV · Kirchner | 47,2 | 41,5 | -5,7 |
+| 2007 presidencial | FPV · C. Kirchner | 46,3 | 46,5 | +0,3 |
+| 2009 legislativa | FPV · C. Kirchner | 33,7 | 29,4 | -4,4 |
+| 2011 presidencial | FPV · C. Kirchner | 47,2 | 52,4 | +5,2 |
+| 2013 legislativa | FPV · C. Kirchner | 37,3 | 33,0 | -4,3 |
+| 2015 presidencial | FPV · Scioli | 40,6 | 37,4 | -3,2 |
+| 2017 legislativa | Cambiemos · Macri | 38,1 | 41,8 | +3,6 |
+| 2019 presidencial | JxC · Macri | 34,6 | 40,4 | +5,8 |
+| 2021 legislativa | FdT · A. Fernández | 34,5 | 34,1 | -0,5 |
+| 2023 presidencial | UxP · Massa | 37,5 | 37,9 | +0,4 |
+| 2025 legislativa | LLA · Milei | 36,1 | 40,7 | +4,6 |
+
+## Voto presidencial y candidatura del presidente
+
+**El voto a presidente del oficialismo es casi igual a su voto en diputados cuando va unificado.** En 7 de las 9 presidenciales la diferencia fue menor a 2 puntos. Las dos excepciones son 1989 (la fórmula sacó 7,8 puntos más que la lista de diputados) y 2003 (el PJ fue dividido en tres candidatos: Kirchner sacó 22,2 y las listas peronistas sumaron 37,5). Por eso el predictor de diputados sirve también como predictor del voto presidencial, salvo que el oficialismo se parta.
+
+**Modelar directamente el voto presidencial no mejora.** Son 9 elecciones: predecir siempre el promedio erra 9,7 puntos; con crecimiento, 8,5; con el ICG (6 elecciones), 6,8. Usar la predicción de diputados como predicción del voto presidencial erra 6,1 puntos, y 5,0 sin 2003.
+
+**Cuando el presidente en ejercicio es el candidato, el oficialismo saca unos 7 puntos más.** Agregando esa variable al modelo económico, el error fuera de muestra baja de 4,4 a 3,7 puntos, y el plus de las presidenciales se divide en dos: 4,7 puntos por ser presidencial y 6,9 más si el candidato es el presidente. Hay que tomarlo con cuidado: son solo tres casos (Menem 1995, Cristina Kirchner 2011, Macri 2019) y la variable la probé después de ver los resultados. Queda como variante del predictor (`--reeleccion 1` o `0`), no como modelo principal.
+
 ## Escenarios para octubre de 2027
 
 Son supuestos macro, no pronósticos. El 2026 se toma en +1% por el EMAE de enero a agosto. El ICG de partida es 1,98 y el ICC 40,7 (promedio de los últimos tres meses).
@@ -121,6 +159,15 @@ Son supuestos macro, no pronósticos. El 2026 se toma en +1% por el EMAE de ener
 | Crecimiento fuerte con desinflación | 5,5% | 0,8% | 43,6% | 37 a 50 | 44,2 | 43,2 | 43,3 |
 
 Las tres últimas columnas son los modelos por separado; el voto es su promedio. La proyección del ICG y del ICC parte del último dato y suma lo que predice la economía, incluida la mejora de fin de mandato que muestran los dos índices en presidencias anteriores.
+
+Según quién sea el candidato del oficialismo (variante con candidatura del presidente):
+
+| Escenario | Sin distinguir | Presidente candidato | Otro candidato |
+|---|---|---|---|
+| Recesión con rebrote inflacionario | 37,0% | 38,6% | 36,3% |
+| Estancamiento | 39,8% | 41,3% | 39,0% |
+| Recuperación moderada | 41,5% | 43,0% | 40,7% |
+| Crecimiento fuerte con desinflación | 43,6% | 45,0% | 42,7% |
 
 Entre el peor y el mejor escenario hay 6 puntos, del mismo orden que el error del modelo: la economía mueve el resultado, pero no lo define sola. La versión por provincia está en `output/escenarios_2027_provincia.csv` (resultado de 2025 más el cambio nacional previsto).
 

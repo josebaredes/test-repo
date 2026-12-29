@@ -3,7 +3,7 @@
 Uso:
   python src/12_predictor.py                      # escenarios predefinidos para octubre de 2027
   python src/12_predictor.py --pib-anio 3 --pib-anio-previo 1 --inf-mensual 1.5 --inf-12m 22 \
-         --salario-real 2 --brecha 5 --tcr-var 0 --presidencial 1 --meses-mandato 46 [--icg 2.1] [--icc 42]
+         --salario-real 2 --brecha 5 --tcr-var 0 --presidencial 1 --meses-mandato 46 [--icg 2.1] [--icc 42] [--reeleccion 1]
 
 Tres modelos, todos sobre el % de votos positivos del oficialismo en diputados nacionales:
   A. Economía (1985-2025, 21 elecciones): crecimiento acumulado de 2 años + aceleración reciente de la inflación + tipo de elección.
@@ -25,6 +25,8 @@ def ajustar(df, vars_):
     return r, float(np.sqrt(np.mean(np.square(e))))
 VA, VB, VC = ["pib_2a", "linf_acel_corta", "presidencial"], ["icg_utdt", "pib_2a"], ["icc_utdt", "pib_2a"]
 mA, rmseA = ajustar(x, VA); mB, rmseB = ajustar(x, VB); mC, rmseC = ajustar(x, VC)
+# variante: distingue si el presidente en ejercicio es el candidato (solo 3 casos: 1995, 2011, 2019)
+mR, rmseR = ajustar(x, VA + ["reeleccion_presidente"])
 icg["meses2"] = icg.meses ** 2
 ICG_X = ["log_inf_m", "emae_var_12m", "salario_real_var_12m", "brecha", "meses", "meses2"]
 mI = smf.ols("icg_utdt ~ " + " + ".join(ICG_X) + " + C(presidencia)", icg.dropna(subset=ICG_X + ["icg_utdt"])).fit()
@@ -35,7 +37,7 @@ ICC_X = ["log_inf_m", "emae_var_12m", "salario_real_var_12m", "meses", "meses2"]
 mK = smf.ols("icc_utdt ~ " + " + ".join(ICC_X) + " + C(presidencia)", icg.dropna(subset=ICC_X + ["icc_utdt"])).fit()
 ICC_HOY = float(icg.icc_utdt.dropna().tail(3).mean())
 L = lambda v: np.log1p(v / 100) * 100
-def predecir(pib_anio, pib_anio_previo, inf_mensual, inf_12m, salario_real, brecha, tcr_var, presidencial, meses_mandato, icg_valor=None, icc_valor=None, presidencia="Milei"):
+def predecir(pib_anio, pib_anio_previo, inf_mensual, inf_12m, salario_real, brecha, tcr_var, presidencial, meses_mandato, icg_valor=None, icc_valor=None, presidencia="Milei", reeleccion=None):
     pib_2a = ((1 + pib_anio / 100) * (1 + pib_anio_previo / 100) - 1) * 100
     inf_3m_anual = ((1 + inf_mensual / 100) ** 12 - 1) * 100
     acel = L(inf_3m_anual) - L(inf_12m)
@@ -50,14 +52,16 @@ def predecir(pib_anio, pib_anio_previo, inf_mensual, inf_12m, salario_real, brec
         esc = {"log_inf_m": np.log10(max(inf_mensual, 0.1)), "emae_var_12m": pib_anio, "salario_real_var_12m": salario_real, "meses": meses_mandato, "meses2": meses_mandato ** 2}
         icc_valor = float(np.clip(ICC_HOY + sum(mK.params[k] * (esc[k] - ult[k]) for k in ICC_X), 25, 65))
     k = float(mC.predict(pd.DataFrame([{"const": 1, "icc_utdt": icc_valor, "pib_2a": pib_2a}]))[0])
-    c = (a + b + k) / 3; sd = (rmseA + rmseB + rmseC) / 3
+    if reeleccion is not None:   # reemplaza el modelo A por la variante con candidatura del presidente
+        a = float(mR.predict(pd.DataFrame([{"const": 1, "pib_2a": pib_2a, "linf_acel_corta": acel, "presidencial": presidencial, "reeleccion_presidente": reeleccion}]))[0])
+    c = (a + b + k) / 3; sd = ((rmseA if reeleccion is None else rmseR) + rmseB + rmseC) / 3
     P = lambda u: 1 - 0.5 * (1 + erf((u - c) / (sd * sqrt(2))))
     return dict(pib_2a=pib_2a, acel_inflacion=acel, icg=icg_valor, icc=icc_valor, modelo_A_economia=a, modelo_B_icg=b, modelo_C_icc=k, combinado=c,
                 piso_80=c - 1.28 * sd, techo_80=c + 1.28 * sd, prob_mas_de_40=P(40), prob_mas_de_45=P(45))
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     for k, d in (("pib-anio", None), ("pib-anio-previo", None), ("inf-mensual", None), ("inf-12m", None), ("salario-real", 0.0), ("brecha", 0.0), ("tcr-var", 0.0),
-                 ("presidencial", 1), ("meses-mandato", 46), ("icg", None), ("icc", None)):
+                 ("presidencial", 1), ("meses-mandato", 46), ("icg", None), ("icc", None), ("reeleccion", None)):
         ap.add_argument("--" + k, type=float, default=d)
     a = ap.parse_args()
     print(f"Modelo A: {dict(mA.params.round(3))} | error típico fuera de muestra {rmseA:.1f} pts | n={int(mA.nobs)}")
@@ -65,7 +69,7 @@ if __name__ == "__main__":
     print(f"Modelo B: {dict(mB.params.round(3))} | error típico fuera de muestra {rmseB:.1f} pts | n={int(mB.nobs)}")
     print(f"ICC de hoy (prom. 3 meses) {ICC_HOY:.1f} | Modelo C: {dict(mC.params.round(3))} | error típico fuera de muestra {rmseC:.1f} pts | n={int(mC.nobs)}")
     if a.pib_anio is not None:
-        r = predecir(a.pib_anio, a.pib_anio_previo, a.inf_mensual, a.inf_12m, a.salario_real, a.brecha, a.tcr_var, int(a.presidencial), a.meses_mandato, a.icg, a.icc)
+        r = predecir(a.pib_anio, a.pib_anio_previo, a.inf_mensual, a.inf_12m, a.salario_real, a.brecha, a.tcr_var, int(a.presidencial), a.meses_mandato, a.icg, a.icc, reeleccion=None if a.reeleccion is None else int(a.reeleccion))
         print(pd.Series(r).round(2).to_string())
     else:
         # Escenarios para la presidencial de octubre de 2027 (supuestos, no pronósticos macro). 2026 se toma del EMAE ene-ago: ~1%.
@@ -77,6 +81,11 @@ if __name__ == "__main__":
         t = pd.concat([pd.DataFrame(ESC).T, t], axis=1)
         t.to_csv("output/escenarios_2027.csv"); pd.set_option("display.width", 250)
         print(t.round(1).to_string())
+        # voto presidencial 2027 según quién sea el candidato del oficialismo
+        v = pd.DataFrame({k: {"sin distinguir candidato": t.loc[k, "combinado"],
+                              "presidente es candidato": predecir(**e, presidencial=1, meses_mandato=46, reeleccion=1)["combinado"],
+                              "otro candidato": predecir(**e, presidencial=1, meses_mandato=46, reeleccion=0)["combinado"]} for k, e in ESC.items()}).T
+        v.round(1).to_csv("output/escenarios_2027_candidato.csv"); print(f"Variante con candidatura del presidente: {dict(mR.params.round(2))} | error fuera de muestra {rmseR:.1f}"); print(v.round(1).to_string())
         # sensibilidades del modelo combinado alrededor del escenario de estancamiento
         base = ESC["Estancamiento (sigue como 2026)"]; b0 = predecir(**base, presidencial=1, meses_mandato=46)["combinado"]
         sens = []

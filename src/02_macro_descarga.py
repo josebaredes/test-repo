@@ -25,7 +25,9 @@ SERIES = {  # nombre: (id, collapse)
     "jubilacion_minima": ("58.1_MP_0_M_13", None),
     "pobreza_hogares_oficial": ("63.2_HOGARES_PONUA_0_0_41_84", None),
     "icc_utdt": ("380.3_ICC_NACIONNAL_0_T_12", None),
-    "icg_utdt": ("370.3_ICG_NIVEL_RAL_0_0_17_22", None),
+    "icg_utdt": ("370.3_ICG_NIVEL_RAL_0_0_17_94", None),
+    "desocup_anual": ("42.1_EPDT_0_A_30", None),
+    "empleo_anual": ("42.1_EPET_0_A_24", None),
 }
 for name, (sid, col) in SERIES.items():
     p = {"ids": sid, "format": "csv", "limit": 5000, "start_date": "1975-01-01"}
